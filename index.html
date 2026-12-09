@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Anderson Fritz: Circle Chase, Tractivvity, Tractivvity Studio and QuirkyBird.">
+<title>Anderson Fritz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a plain dark canvas (dark by request, single theme). One reading column for the intro, a 2x2 grid
+   of project cards, then one long case study for the class project. Each project keeps its own color as a small accent. */
+:root {
+  --bg: #111214;
+  --soft: #191a1d;
+  --line: #2c2d31;
+  --ink: #ecebe7;
+  --dim: #a8a6a0;
+  --faint: #7b7973;
+  --cc: #c8ab6e;      /* one muted brass accent for the whole page */
+  --cc-soft: rgba(200,171,110,.14);
+  --tv: #c8ab6e;
+  --tv-soft: rgba(200,171,110,.14);
+  --st: #c8ab6e;
+  --st-soft: rgba(200,171,110,.14);
+  --qb: #c8ab6e;
+  --qb-soft: rgba(200,171,110,.14);
+  --good: #2fd09a; --early: #5aaef0; --late: #ffb340; --bad: #ff6b8a;
+  --f-head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--tv); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--f-head); font-weight: 600; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--f-mono); }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: rgba(15,17,21,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; padding-block: 12px; }
+.brand { font: 400 19px/1 var(--f-head); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--dim); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
+.nav a:hover, .nav a.on { color: var(--ink); background: var(--soft); }
+
+.eyebrow { font: 500 13px/1.4 var(--f-body); letter-spacing: .02em; color: var(--faint) !important; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1 var(--f-body); padding: 11px 15px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--ink); }
+.btn.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.dark:hover { background: #ffffff; border-color: #ffffff; }
+.btn.play::before { content: ""; width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Hello */
+.hello .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; padding-block: 72px 56px; align-items: end; }
+.hello h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); line-height: 1.02; font-weight: 400; margin-top: 10px; }
+.hello .lede { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.5; margin-top: 20px; max-width: 34ch; color: var(--ink); }
+.enjoy ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.enjoy li { display: block; color: var(--dim); border-top: 1px solid var(--line); padding-top: 12px; }
+.enjoy li i { width: 10px; height: 10px; border-radius: 50%; margin-top: 8px; display: block; }
+.enjoy li b { color: var(--ink); font-weight: 600; }
+
+/* Work grid */
+section.s { padding-block: 64px 8px; }
+.s-head { display: grid; gap: 10px; margin-bottom: 28px; max-width: 760px; }
+.s-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; font-weight: 400; }
+.s-head p { color: var(--dim); font-size: 1.05rem; max-width: 64ch; }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.proj { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; background: var(--bg); min-width: 0; }
+.proj .pic { aspect-ratio: 16 / 10; overflow: hidden; background: var(--soft); position: relative; max-width: 100%; }
+.proj .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj .body { padding: 20px 22px 22px; display: grid; gap: 12px; align-content: start; }
+.proj .kind { display: flex; gap: 8px; align-items: center; font: 500 13px/1 var(--f-body); color: var(--faint) !important; }
+.proj .kind i, .enjoy li i { display: none !important; }
+.proj .kind i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.proj h3 { font-size: 1.6rem; line-height: 1.2; font-weight: 400; }
+.proj p { color: var(--dim); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--soft); color: var(--dim); }
+.quad { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; height: 100%; }
+.quad img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Project detail bands */
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: start; }
+.detail.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.detail.flip .txt { order: 2; }
+.detail .txt { display: grid; gap: 14px; }
+.detail .txt p { color: var(--dim); }
+.detail ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--dim); }
+.detail ul b { color: var(--ink); font-weight: 600; }
+.shots { display: grid; gap: 10px; min-width: 0; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--line); }
+.shots .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots figcaption { font-size: 13px; color: var(--faint); }
+.shots figure { margin: 0; display: grid; gap: 6px; }
+.prints { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.prints figure { margin: 0; display: grid; gap: 4px; }
+.prints img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; display: block; }
+.prints figcaption { font-size: 13px; color: var(--dim); }
+.note { font-size: 13px; color: var(--faint); }
+
+/* Each project section has the same parts: hook, why, what it is, what I did, what I learned */
+.psec { border-top: 1px solid var(--line); margin-top: 72px; }
+.psec > .wrap { padding-block: 64px 0; }
+.psec h2.pt { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05; font-weight: 400; }
+.hook { font-size: 1.15rem; line-height: 1.5; color: var(--ink) !important; }
+.why { display: grid; gap: 8px; padding: 4px 0; }
+.why span { font: 500 13px/1.4 var(--f-body); color: var(--faint); }
+.why p { color: var(--ink) !important; font: italic 400 1.2rem/1.55 var(--f-head); }
+.blocks { margin: 0; display: grid; gap: 14px; }
+.blocks dt { font: 600 14px/1.3 var(--f-body); color: var(--ink); margin-bottom: 4px; }
+.blocks dd { margin: 0; color: var(--dim); font-size: 15px; }
+.blocks dd ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.blocks dd b { color: var(--ink); font-weight: 600; }
+details.case { margin-top: 40px; }
+details.case > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--f-body); padding: 14px 18px; border: 1px solid var(--line); border-radius: 4px; }
+details.case > summary::-webkit-details-marker { display: none; }
+details.case > summary::after { content: "+"; font: 600 18px/1 var(--f-mono); color: var(--cc); }
+details.case[open] > summary::after { content: "−"; }
+details.case > summary:hover { border-color: var(--cc); }
+details.case > summary small { font-weight: 400; color: var(--faint); font-size: 13px; }
+.game-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: start; }
+.game { display: grid; gap: 12px; min-width: 0; }
+.game-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.hud { display: flex; gap: 16px; font: 600 13px/1 var(--f-mono); color: var(--dim); font-variant-numeric: tabular-nums; }
+.hud b { color: var(--ink); }
+.lives { display: inline-flex; gap: 4px; vertical-align: -2px; }
+.lives i { width: 12px; height: 12px; border-radius: 50%; background: #ffd84a; border: 1px solid #ffd84a; display: inline-block; }
+.lives i.gone { background: var(--line); border-color: var(--line); }
+.tools { display: flex; gap: 8px; align-items: center; }
+.mini { font: 500 13px/1 var(--f-body); color: var(--dim); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; cursor: pointer; }
+.mini:hover { color: var(--ink); border-color: var(--ink); }
+.board { position: relative; border-radius: 4px; padding: 8px; background: #000; border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(28,108,252,.18); }
+.board canvas { display: block; width: 100%; height: auto; touch-action: none; border-radius: 6px; }
+.card { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.45); border-radius: 4px; }
+.card > div { max-width: 360px; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 20px; display: grid; gap: 12px; }
+.card h3 { font-size: 1.15rem; line-height: 1.3; }
+.card p { font-size: 14px; color: var(--dim); }
+kbd { font: 600 12px/1 var(--f-mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; background: var(--soft); }
+.toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; display: grid; gap: 2px; text-align: center; width: max-content; max-width: calc(100% - 32px); box-shadow: 0 8px 30px rgba(0,0,0,.35); pointer-events: none; }
+.toast b { font-size: 15px; }
+.toast span { font: 400 12px/1.4 var(--f-mono); color: var(--dim); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 13px/1 var(--f-body); padding: 8px 12px; border-radius: 4px; cursor: pointer; background: var(--bg); color: var(--dim); border: 1px solid var(--line); }
+.chip:hover { color: var(--ink); border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pad { display: none; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 44px); gap: 6px; justify-content: center; }
+.pad button { font-size: 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.pad .u { grid-column: 2; grid-row: 1; } .pad .l { grid-column: 1; grid-row: 2; } .pad .d { grid-column: 2; grid-row: 2; } .pad .r { grid-column: 3; grid-row: 2; }
+@media (pointer: coarse) { .pad { display: grid; } }
+.tally { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 14px; display: grid; gap: 10px; }
+.tally h3 { font: 600 14px/1.3 var(--f-body); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.tally h3 button { font: 500 12px/1 var(--f-body); color: var(--faint); background: none; border: 0; cursor: pointer; padding: 0; }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 172px; overflow-y: auto; }
+.log li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; color: var(--dim); }
+.log .empty { display: block; color: var(--faint); }
+.log li span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log li em { font: 400 12px/1 var(--f-mono); font-style: normal; color: var(--faint); }
+.pill { font: 600 11px/1 var(--f-body); padding: 5px 8px; border-radius: 4px; white-space: nowrap; color: #0f1115; }
+.o-timely { background: var(--good); } .o-early { background: var(--early); } .o-late { background: var(--late); }
+.o-caught { background: var(--bad); } .o-catch { background: var(--cc); } .o-none { background: var(--line); color: var(--dim); } .o-cut { background: var(--soft); color: var(--faint); border: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fact { border-top: 2px solid var(--ink); padding-top: 10px; }
+.fact b { display: block; font: 600 1.6rem/1.1 var(--f-head); font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--dim); }
+.sub-h { font-size: 1.35rem; margin: 56px 0 16px; display: flex; align-items: baseline; gap: 12px; }
+.sub-h small { font: 400 13px/1 var(--f-body); color: var(--faint); }
+.panel { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 20px; min-width: 0; }
+.w5 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.w5 .panel { display: grid; gap: 6px; align-content: start; padding: 16px 18px; }
+.w5 span { font: 600 14px/1.2 var(--f-body); color: var(--ink); }
+.w5 p { color: var(--dim); font-size: 15px; }
+.steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); counter-reset: st; }
+.steps li { counter-increment: st; position: relative; }
+.steps a { display: grid; gap: 3px; padding: 30px 10px 6px 0; text-decoration: none; font-size: 14px; font-weight: 600; }
+.steps a::before { content: counter(st); position: absolute; top: 0; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 1px solid var(--dim); color: var(--ink); font: 500 11px/20px var(--f-body); text-align: center; z-index: 1; }
+.steps li::after { content: ""; position: absolute; top: 10px; left: 0; right: 0; height: 2px; background: var(--line); }
+.steps span { color: var(--faint); font-size: 12px; line-height: 1.35; font-weight: 400; }
+.problems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.prob { display: grid; gap: 10px; align-content: start; }
+.prob .tag { font: 500 13px/1 var(--f-body); color: var(--faint); }
+.prob h3 { font-size: 1.1rem; line-height: 1.3; }
+.prob p { color: var(--dim); font-size: 15px; }
+.prob img { border-radius: 4px; display: block; width: 100%; height: auto; }
+.prob .fix { font-size: 14px; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 10px; }
+.compare { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 1 / 1; max-width: 100%; touch-action: none; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.compare .top-img { clip-path: inset(0 0 0 var(--cut, 50%)); }
+.compare .seam { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; background: var(--cc); pointer-events: none; }
+.compare .lbl { position: absolute; top: 8px; font: 600 11px/1 var(--f-mono); color: #eef0f4; background: rgba(0,0,0,.7); padding: 5px 7px; border-radius: 6px; pointer-events: none; }
+.compare .lbl.a { left: 8px; } .compare .lbl.b { right: 8px; }
+input[type="range"] { width: 100%; accent-color: var(--ink); }
+.inquiry { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.inquiry h3 { font-size: 1.1rem; margin: 6px 0 10px; }
+.inquiry ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--dim); font-size: 15px; }
+.inquiry ul b { color: var(--ink); font-weight: 600; }
+.reframe { display: grid; gap: 10px; align-content: start; }
+.reframe .q { font: 500 1.15rem/1.35 var(--f-head); }
+.reframe .q.old { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--bad); }
+.reframe .last { color: var(--dim); font-size: 15px; }
+.src { font-size: 13px; color: var(--faint); margin-top: 14px; }
+.track-wrap { overflow-x: auto; }
+.track { display: block; width: 100%; min-width: 680px; height: auto; }
+.track text { font-family: var(--f-mono); }
+.ms { cursor: pointer; }
+.ms:focus { outline: none; }
+.ms:focus-visible circle.ring { stroke: var(--tv); }
+#runner { transition: transform .6s cubic-bezier(.5,.1,.3,1); }
+@media (prefers-reduced-motion: reduce) { #runner { transition: none; } }
+.log-detail { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 24px; margin-top: 18px; align-items: start; }
+.log-detail .when { font: 600 13px/1.5 var(--f-mono); color: var(--faint); }
+.log-detail .when b { display: block; font: 600 2.4rem/1 var(--f-head); color: var(--ink); margin-top: 6px; }
+.log-detail h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.log-detail ul { margin: 10px 0 0; padding-left: 18px; color: var(--dim); display: grid; gap: 6px; }
+.vgrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+.vgroup { display: grid; gap: 8px; }
+.vgroup + .vgroup { margin-top: 18px; }
+.vgroup .lab { font: 500 13px/1 var(--f-body); color: var(--faint); }
+.vdetail { display: grid; gap: 12px; align-content: start; }
+.vdetail .kind { font: 500 13px/1 var(--f-body); color: var(--faint); }
+.vdetail h3 { font: 600 1.4rem/1.2 var(--f-mono); }
+.vdetail p { color: var(--dim); }
+.skins { display: flex; flex-wrap: wrap; gap: 10px; }
+.skins figure { margin: 0; display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--dim); }
+.skins canvas { width: 48px; height: 48px; background: #000; border-radius: 4px; border: 2px solid transparent; }
+.cue-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.cue-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.cue { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; cursor: pointer; text-align: left; padding: 0; color: inherit; font: inherit; }
+.cue:hover, .cue.playing { border-color: var(--ink); }
+.cue video { width: 100%; aspect-ratio: 1 / 1; display: block; background: #000; object-fit: cover; }
+.cue .meta { padding: 12px 14px 14px; display: grid; gap: 6px; align-content: start; }
+.cue .meta b { font-size: 15px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cue .meta b span { font: 600 11px/1 var(--f-mono); color: var(--faint); }
+.cue .meta p { font-size: 13px; color: var(--dim); line-height: 1.45; }
+.role { font: 500 12px/1 var(--f-body); padding: 0; border-radius: 0; background: none !important; justify-self: start; background: var(--soft); color: var(--dim); }
+.role.base { background: var(--tv-soft); color: var(--tv); }
+.role.idea { background: var(--cc-soft); color: var(--cc); }
+.study-grid, .res-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+.scorer { display: grid; gap: 14px; }
+.zone-svg { width: 100%; height: auto; display: block; }
+.zone-svg text { font-family: var(--f-mono); }
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.verdict .big { font: 600 2rem/1 var(--f-head); font-variant-numeric: tabular-nums; }
+.verdict p { color: var(--dim); font-size: 15px; }
+.method ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.method li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; font-size: 15px; color: var(--dim); }
+.method li b { color: var(--ink); font-weight: 600; }
+.method li i { width: 24px; height: 24px; border-radius: 7px; background: var(--soft); display: grid; place-items: center; font: 600 12px/1 var(--f-mono); font-style: normal; color: var(--ink); }
+.chart svg { width: 100%; height: auto; display: block; margin-top: 12px; }
+.chart .subt { font-size: 13px; color: var(--faint); margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13px; color: var(--dim); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.callouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.readout { margin-top: 16px; display: grid; gap: 10px; color: var(--dim); max-width: 75ch; }
+.readout b { color: var(--ink); font-weight: 600; }
+.learned { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.learned h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.learned p { color: var(--dim); font-size: 15px; }
+.tip { position: fixed; pointer-events: none; z-index: 20; background: var(--soft); border: 1px solid var(--line); color: var(--ink); border-radius: 4px; padding: 7px 10px; font-size: 13px; }
+
+footer { margin-top: 80px; border-top: 1px solid var(--line); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-block: 40px 56px; align-items: center; }
+footer h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+footer p { color: var(--dim); margin-top: 10px; }
+.bye { margin-top: 24px !important; font: 600 1.3rem/1.3 var(--f-head); color: var(--ink) !important; }
+.bye span { display: block; font: 400 13px/1.5 var(--f-body); color: var(--faint); margin-top: 4px; }
+.qr { display: grid; gap: 6px; justify-items: center; font-size: 12px; color: var(--dim); }
+.qr img { width: 128px; height: 128px; background: #fff; padding: 6px; border-radius: 4px; }
+
+@media (max-width: 980px) {
+  .hello .wrap, .game-wrap, .detail, .detail.flip, .inquiry, .vgrid, .study-grid, .res-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .detail.flip .txt { order: 0; }
+  .problems { grid-template-columns: minmax(0, 1fr); }
+  .cue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .w5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 8px; }
+  .callouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .work, .w5, .learned { grid-template-columns: minmax(0, 1fr); }
+  .cue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log-detail { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#hello">Anderson Fritz</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#hello">Hello</a>
+      <a href="#work">Work</a>
+      <a href="#circle-chase">Circle Chase</a>
+      <a href="#tractivvity">Tractivvity</a>
+      <a href="#studio">Studio</a>
+      <a href="#quirkybird">QuirkyBird</a>
+      <a href="#more">More</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hello" id="hello">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Hello, I am</p>
+      <h1>Anderson Fritz</h1>
+      <p class="lede">I like making things people can play with, use, or hang on a wall, and then checking whether they actually work.</p>
+    </div>
+    <div class="enjoy">
+      <p class="eyebrow">This is what I enjoy making</p>
+      <ul>
+        <li><i style="background:var(--cc)"></i><span><b>Games with a question inside.</b> Circle Chase looks like an arcade game, but every power-up in it is a measurement.</span></li>
+        <li><i style="background:var(--tv)"></i><span><b>Tools that turn data into answers.</b> Tractivvity turns sim-racing telemetry into lap analysis for drivers.</span></li>
+        <li><i style="background:var(--st)"></i><span><b>Workspaces that make the work faster.</b> Tractivvity Studio puts our marketing in one place, with Claude built in.</span></li>
+        <li><i style="background:var(--qb)"></i><span><b>Things you can hold.</b> QuirkyBird sells wildlife photos as wall prints.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="work" style="padding-top:8px">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="eyebrow">Work</p>
+      <h2>Four things I've made</h2>
+    </div>
+    <div class="work">
+      <article class="proj">
+        <div class="pic"><img src="img/colors-normal.png" alt="The Circle Chase maze with the player and four ghosts" width="1032" height="1032" style="object-position:50% 60%"></div>
+        <div class="body">
+          <span class="kind" style="color:var(--cc)"><i style="background:var(--cc)"></i>Class project · Game and study</span>
+          <h3>Circle Chase</h3>
+          <p>A maze game I built to test which on-screen signal best tells players their power-up is about to run out.</p>
+          <div class="tags"><span>UX research</span><span>HTML canvas</span><span>SvelteKit</span><span>User testing</span></div>
+          <div class="row">
+            <button class="btn dark play" type="button" data-play>Play</button>
+            <a class="btn" href="#circle-chase">More</a>
+          </div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="pic"><img src="img/tv-pro-09-lap-comparison.jpg" alt="Tractivvity comparing two laps of the Nürburgring with a time gap chart" width="1400" height="801"></div>
+        <div class="body">
+          <span class="kind" style="color:var(--tv)"><i style="background:var(--tv)"></i>Product · Sim racing</span>
+          <h3>Tractivvity</h3>
+          <p>A web and phone app that records sim-racing laps and shows drivers where they gain and lose time.</p>
+          <div class="tags"><span>Telemetry</span><span>Rails</span><span>Data checks</span><span>Marketing</span></div>
+          <div class="row">
+            <a class="btn dark" href="https://www.tractivvity.com/" target="_blank" rel="noopener">Visit tractivvity.com ↗</a>
+            <a class="btn" href="#tractivvity">More</a>
+          </div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="pic"><img src="img/studio.jpg" alt="Tractivvity Studio: a night city where each tower is a page" width="1000" height="900" style="object-position:50% 40%"></div>
+        <div class="body">
+          <span class="kind" style="color:var(--st)"><i style="background:var(--st)"></i>Internal tool · Marketing</span>
+          <h3>Tractivvity Studio</h3>
+          <p>Our team's marketing workspace: a 3D city where each tower is a page, with Claude built in to make videos and run our skills.</p>
+          <div class="tags"><span>three.js</span><span>Node</span><span>Claude Agent SDK</span></div>
+          <div class="row"><a class="btn" href="#studio">More</a></div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="pic"><div class="quad">
+          <img src="img/qb-190-cardinal-with-berries.jpg" alt="Cardinal with berries" width="900" height="600">
+          <img src="img/qb-176-screech-owl-sleeping.jpg" alt="Screech owl sleeping" width="900" height="600">
+          <img src="img/qb-070-waxwing-in-apple-blossom.jpg" alt="Waxwing in apple blossom" width="900" height="600">
+          <img src="img/qb-122-great-egret-on-duckweed.jpg" alt="Great egret on duckweed" width="900" height="600">
+        </div></div>
+        <div class="body">
+          <span class="kind" style="color:var(--qb)"><i style="background:var(--qb)"></i>Shop · Wildlife prints</span>
+          <h3>QuirkyBird</h3>
+          <p>An online shop that turns our wildlife photos into wall prints, printed and shipped on demand.</p>
+          <div class="tags"><span>Shopify</span><span>Printful</span><span>Photo prep</span><span>Pinterest</span></div>
+          <div class="row">
+            <a class="btn dark" href="https://quirkybird.shop/" target="_blank" rel="noopener">Visit the shop ↗</a>
+            <a class="btn" href="#quirkybird">More</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Circle Chase ================= -->
+<section class="psec" id="circle-chase" style="--acc:var(--cc)">
+  <div class="wrap">
+    <div class="game-wrap">
+      <div style="display:grid;gap:16px">
+        <p class="eyebrow" style="color:var(--cc)">Class project · Game and study · Fall 2026</p>
+        <h2 class="pt">Circle Chase</h2>
+        <p class="hook">A maze game built to answer one question: can players tell when their power-up is about to run out?</p>
+        <div class="why"><span>Why it matters to me</span><p>I kept dying in the classic maze game the moment the power ran out, and it felt unfair, not hard. I wanted to know whether a better signal could fix that, and to prove it with real players instead of guessing. Every game has this problem somewhere: is the player getting the information they need?</p></div>
+        <dl class="blocks">
+          <div><dt>What it is</dt><dd>My own maze-chase game, plus a study app that measures every power-up. Press Play on the right, pick a signal, and try to turn away in time. The demo scores you the way my study did.</dd></div>
+          <div><dt>What I did</dt><dd><ul>
+            <li><b>Research:</b> recorded my own deaths, storyboarded them, and found three causes.</li>
+            <li><b>Prototypes:</b> 13 countdown signals and 16 playable versions, one change each.</li>
+            <li><b>Testing:</b> a pilot with real players (121 power-ups), plus 40 simulated players to check the measuring.</li>
+          </ul></dd></div>
+          <div><dt>What I learned</dt><dd>A fix isn't finished until you can show it works. My first idea, a timer bar, did best in the pilot, but only testing could tell me that.</dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn dark" href="https://anderson00402.github.io/circle-chase/" target="_blank" rel="noopener">Play the full game ↗</a>
+          <a class="btn" href="https://github.com/Anderson00402/circle-chase" target="_blank" rel="noopener">Code on GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="game" id="game">
+        <div class="game-bar">
+          <div class="hud">
+            <span>SCORE <b id="score">0</b></span>
+            <span>LEVEL <b id="level">1</b></span>
+            <span class="lives" id="lives" aria-label="Lives"></span>
+          </div>
+          <div class="tools">
+            <select class="mini" id="skin" aria-label="Circle skin"></select>
+            <button class="mini" id="sound" type="button" aria-pressed="true">Sound on</button>
+          </div>
+        </div>
+        <div class="board" id="board">
+          <canvas id="cv" width="520" height="494" aria-label="Circle Chase game board"></canvas>
+          <div class="card" id="card">
+            <div>
+              <h3 id="card-title">Can you tell when the power runs out?</h3>
+              <p id="card-text">Eat a power dot (the white target), chase the ghosts, and turn away before they turn back. Power lasts a random 4 to 8 seconds, as in the study, so the signal is your only clue.</p>
+              <p><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>WASD</kbd> to move, <kbd>P</kbd> to pause, or swipe on a phone</p>
+              <button class="btn dark play" id="start" type="button">Play</button>
+            </div>
+          </div>
+          <div class="toast" id="toast" hidden><b id="toast-a"></b><span id="toast-b"></span></div>
+        </div>
+        <div class="pad" aria-label="Direction buttons">
+          <button class="u" data-dir="0" aria-label="Up">▲</button>
+          <button class="l" data-dir="3" aria-label="Left">◀</button>
+          <button class="d" data-dir="2" aria-label="Down">▼</button>
+          <button class="r" data-dir="1" aria-label="Right">▶</button>
+        </div>
+        <div style="display:grid;gap:8px">
+          <span class="eyebrow">Power signal</span>
+          <div class="chips" id="cue-chips" role="group" aria-label="Power signal"></div>
+        </div>
+        <div class="tally">
+          <h3><span>Your power-ups</span><button type="button" id="clear-log">Clear</button></h3>
+          <ul class="log" id="log"></ul>
+        </div>
+      </div>
+    </div>
+
+    <details class="case" id="case">
+    <summary>Read the full case study <small>Problem, research, prototypes, testing and results</small></summary>
+    <h3 class="sub-h" id="glance">At a glance <small>5W + 1H</small></h3>
+    <div class="w5">
+      <div class="panel"><span>What</span><p>An original maze-chase game, plus a study app that measures every power-up, to find which on-screen signal best tells players their power is running out.</p></div>
+      <div class="panel"><span>Why</span><p>In the classic game, players die right after the power runs out because they can't tell how much time is left. I kept dying that way myself.</p></div>
+      <div class="panel"><span>How</span><p>Play the original, record my own deaths, research, prototype 13 signals, and test them with real players and simulated ones.</p></div>
+      <div class="panel"><span>With</span><p>On my own, with Claude Code as my coding partner. Classmates made versions through pull requests, and two pilot players tested the study.</p></div>
+      <div class="panel"><span>When</span><p>November 9 to December 2, 2026: 24 days and 294 commits.</p></div>
+      <div class="panel"><span>Where</span><p>In the browser. The game is public on GitHub Pages. The study app runs on one laptop, so player data never leaves it.</p></div>
+    </div>
+    <ol class="steps" aria-label="My process">
+      <li><a href="#cc-problem">Context<span>Playing the classic game</span></a></li>
+      <li><a href="#cc-problem">Problem<span>Three ways players die</span></a></li>
+      <li><a href="#cc-research">Research<span>Recorded deaths, sources</span></a></li>
+      <li><a href="#cc-research">Reframe<span>From a fix to a question</span></a></li>
+      <li><a href="#cc-versions">Prototypes<span>16 branches, 13 signals</span></a></li>
+      <li><a href="#cc-study">Testing<span>Players and bots</span></a></li>
+      <li><a href="#cc-results">Evidence<span>The pilot results</span></a></li>
+      <li><a href="#cc-learned">Next<span>What I learned</span></a></li>
+    </ol>
+
+    <h3 class="sub-h" id="cc-problem">The problem <small>Context</small></h3>
+    <p style="color:var(--dim);max-width:70ch;margin-bottom:16px">The class asked us to find a real usability problem in a game and design a fix. I played Google's 2010 Pac-Man doodle and kept dying for reasons the screen never warned me about. Here is what I found, and the first fix I built for each one in my own game.</p>
+    <div class="problems">
+      <article class="panel prob">
+        <span class="tag">No timer</span>
+        <h3>You can't see how much power is left</h3>
+        <p>Power lasts about 6 seconds on level 1 and 1 second by level 9. The only warning is a short white flash at the end.</p>
+        <img id="timer-img" src="img/timer-54.png" alt="A timer bar in the top wall reading 5.4 seconds" width="1032" height="480">
+        <div class="chips">
+          <button class="chip" type="button" data-timer="img/timer-54.png" aria-pressed="true">5.4 s left</button>
+          <button class="chip" type="button" data-timer="img/timer-19.png" aria-pressed="false">1.9 s left</button>
+        </div>
+        <p class="fix">First fix: a timer bar in the top wall that drains and counts down, then flashes in the last 2 seconds.</p>
+      </article>
+      <article class="panel prob">
+        <span class="tag">Same color</span>
+        <h3>You look like one of the ghosts</h3>
+        <p>The player and one ghost are the same yellow. About 1 in 12 men are color-blind. Drag to see the default colors with deuteranopia.</p>
+        <div class="compare" id="compare">
+          <img src="img/colors-normal.png" alt="The default colors with normal vision" width="1032" height="1032">
+          <img class="top-img" src="img/colors-deut.png" alt="The same frame simulated for deuteranopia" width="1032" height="1032">
+          <span class="seam"></span><span class="lbl a">Normal vision</span><span class="lbl b">Deuteranopia</span>
+        </div>
+        <input type="range" id="cut" min="0" max="100" value="50" aria-label="Move the split between normal vision and deuteranopia">
+        <p class="fix">First fix: no ghost shares the player's yellow.</p>
+      </article>
+      <article class="panel prob">
+        <span class="tag">Tunnels</span>
+        <h3>You lose yourself in the side tunnels</h3>
+        <p>A side tunnel throws you to the far edge of the maze. For a moment you don't know where you are, and that's often when a ghost gets you.</p>
+        <img src="img/tunnel.png" alt="The player drawn on both edges of the maze in a tunnel" width="1032" height="1032">
+        <p class="fix">First fix: in a tunnel you're drawn on both edges, so your eyes can follow you across.</p>
+      </article>
+    </div>
+    <div class="inquiry" id="cc-research">
+      <div class="panel">
+        <p class="eyebrow">Research</p>
+        <h3>How I found it</h3>
+        <ul>
+          <li><b>Primary:</b> I played the game and screen-recorded my own deaths, four clips of them. Most came right after a power-up ended, next to the yellow ghost, or just out of a tunnel.</li>
+          <li><b>Secondary:</b> I looked up how long power lasts on each level, how common color blindness is, and how many people have played (about 500 million hours).</li>
+          <li><b>Storyboard and 5W+1H:</b> I drew the death as six frames, from eating the power dot to losing a life, to pin down exactly when it goes wrong.</li>
+        </ul>
+      </div>
+      <div class="panel reframe">
+        <p class="eyebrow">Reframing</p>
+        <p class="q old">"How do I add a power timer?"</p>
+        <p aria-hidden="true">↓</p>
+        <p class="q">"Which signal tells players best that the power is running out, and how would I know?"</p>
+        <p class="last">A timer bar was my first fix, but I had no proof it helped. So I turned the game into a test: the same game, one signal at a time, scored the same way every time.</p>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://pacman.holenet.info/" target="_blank" rel="noopener">The Pac-Man Dossier</a>, <a href="https://en.wikipedia.org/wiki/Pac-Man_Google_Doodle" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://www.colourblindawareness.org/colour-blindness/" target="_blank" rel="noopener">Colour Blind Awareness</a>. Circle Chase is an original game with its own characters, mazes, art and sounds.</p>
+
+    <h3 class="sub-h">Build log <small>Click a dot</small></h3>
+    <div class="panel">
+      <div class="track-wrap"><svg class="track" id="track" viewBox="0 0 960 230" role="group" aria-label="Build timeline"></svg></div>
+      <div class="log-detail" id="log-detail" aria-live="polite"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="mini" type="button" id="ms-prev">← Earlier</button>
+        <button class="mini" type="button" id="ms-next">Later →</button>
+      </div>
+    </div>
+
+    <h3 class="sub-h" id="cc-versions">Prototypes <small>16 branches</small></h3>
+    <p style="color:var(--dim);max-width:70ch;margin-bottom:16px">Each idea lives on its own Git branch, and the website builds a playable page for every branch and pull request. The control is the default game. Each prototype changes exactly one thing, so its play stats can be compared fairly with the control. Fun modes were for the class to enjoy.</p>
+    <div class="vgrid">
+      <div class="panel" id="vchips"></div>
+      <div class="panel vdetail" id="vdetail" aria-live="polite"></div>
+    </div>
+    <div class="panel" style="margin-top:16px;display:grid;gap:14px">
+      <div class="vgroup"><span class="lab">Skins, in every version (click one to use it in the demo)</span><div class="skins" id="skin-row"></div></div>
+      <p style="color:var(--dim);font-size:15px">Classmates could make their own version too: clone the repository, change <span class="mono">index.html</span> (the whole game is one file), and send a pull request. It shows up as a playable tab on the home page within minutes.</p>
+    </div>
+
+    <h3 class="sub-h" id="cc-signals">The 13 signals <small>Hover to play</small></h3>
+    <div class="cue-tools">
+      <div class="chips" id="cue-filter" role="group" aria-label="Filter signals">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All 13</button>
+        <button class="chip" type="button" data-f="ref" aria-pressed="false">References</button>
+        <button class="chip" type="button" data-f="base" aria-pressed="false">Baseline</button>
+        <button class="chip" type="button" data-f="idea" aria-pressed="false">New ideas</button>
+      </div>
+      <button class="btn" type="button" id="play-all" style="margin-left:auto">Play all</button>
+    </div>
+    <div class="cue-grid" id="cue-grid"></div>
+
+    <h3 class="sub-h" id="cc-study">How a power-up gets scored <small>Testing</small></h3>
+    <div class="study-grid">
+      <div class="panel scorer">
+        <p style="color:var(--dim);font-size:15px">Closing 3 tiles on a scared ghost within 6 tiles counts as a chase. The moment you stop gaining is your turn-away, and the power left at that moment decides the verdict. Drag to try it.</p>
+        <svg class="zone-svg" id="zones" viewBox="0 0 600 120" aria-hidden="true"></svg>
+        <input type="range" id="turn" min="-1" max="8" step="0.1" value="1.2" aria-label="Seconds of power left when you turned away">
+        <div class="verdict"><span class="big" id="turn-val">1.2 s</span><p id="turn-text"></p></div>
+      </div>
+      <div class="panel method">
+        <h3 style="font-size:1.05rem">How a session runs</h3>
+        <ul>
+          <li><i>1</i><span><b>A researcher sits with each player</b> and picks the signal. Signals come in a counterbalanced order (a balanced Latin square), so no signal always gets the benefit of practice.</span></li>
+          <li><i>2</i><span><b>Each run is 16 power-ups</b>, about 7 minutes, with 3 lives. Power lasts a random 4 to 8 seconds.</span></li>
+          <li><i>3</i><span><b>Every power-up is saved</b> with a replay of exactly what the player saw.</span></li>
+          <li><i>4</i><span><b>Two questions after each run</b>, 1 to 7: "I could tell when the power was about to run out" and "The signal got in the way."</span></li>
+          <li><i>5</i><span><b>Bots tested the measuring first.</b> I planted known differences into 40 simulated players (15,219 power-ups) and checked that the dashboard found them.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h" id="cc-results">What the pilot showed <small>Evidence</small></h3>
+    <p style="color:var(--dim);max-width:70ch;margin-bottom:16px">Two people played the study build on November 18 and 30. That's a pilot, not a verdict: far too few decisions to say which signal wins. It did show the whole pipeline working with real players, and a first hint of how the signals compare.</p>
+    <div class="callouts">
+      <div class="panel fact"><b>2</b><span>pilot players</span></div>
+      <div class="panel fact"><b>19</b><span>runs of one signal each</span></div>
+      <div class="panel fact"><b>121</b><span>power-ups measured</span></div>
+      <div class="panel fact"><b>133</b><span>ghosts eaten</span></div>
+    </div>
+    <div class="res-grid">
+      <div class="panel chart">
+        <h3 style="font-size:1.05rem">What happened at each turn-away</h3>
+        <p class="subt">Decisions per signal (chases that needed a timing call). Hover a bar.</p>
+        <svg id="chart-dec" viewBox="0 0 560 230" role="img" aria-label="Stacked bars of decision outcomes per signal"></svg>
+        <div class="legend" id="legend-dec"></div>
+      </div>
+      <div class="panel chart">
+        <h3 style="font-size:1.05rem">"I could tell when the power was about to run out"</h3>
+        <p class="subt">1 = not at all, 7 = completely. Dots are answers, the line is the average.</p>
+        <svg id="chart-clar" viewBox="0 0 400 230" role="img" aria-label="Clarity ratings per signal"></svg>
+      </div>
+    </div>
+    <div class="readout">
+      <p><b>The timer bar had the most turn-aways in time:</b> 3 of its 7 decisions, against 1 of 5 with no signal and 1 of 7 with ink refill. At this size that difference could easily be chance.</p>
+      <p><b>Every signal felt much clearer than none.</b> No signal averaged 1.5 out of 7, the timer bar got a 6, and ink refill and burning fuse both averaged about 6.3. No answer to "got in the way" was above 3.</p>
+      <p><b>Players gave up early more often than they stayed too long.</b> Across all signals, 7 decisions were too early, 5 stayed too long, and 7 ended in getting caught.</p>
+    </div>
+
+    <h3 class="sub-h" id="cc-learned">What I learned <small>Next</small></h3>
+    <div class="learned">
+      <div class="panel"><h3>A fixed timer teaches the rhythm, not the signal</h3><p>If every power-up lasts the same time, players learn the beat and the signal stops mattering. A random 4 to 8 seconds made the signal the only clue.</p></div>
+      <div class="panel"><h3>One change per version</h3><p>My first "timer" version had four fixes at once, so I couldn't tell which one helped. One-fix prototypes, each compared with the same control, made it fair.</p></div>
+      <div class="panel"><h3>Defining "too late" is the hard part</h3><p>A ghost walking toward you looks like you chasing it. Counting only the player's own steps took three versions of the scoring rules, and bots with planted answers proved it worked.</p></div>
+      <div class="panel"><h3>Next step: more players</h3><p>The simulator says about 40 people are needed to separate close signals. Next comes a pilot with 2 or 3 more people, then the full study.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= Tractivvity ================= -->
+<section class="psec" id="tractivvity" style="--acc:var(--tv)">
+  <div class="wrap">
+    <div class="detail">
+      <div class="txt">
+        <p class="eyebrow" style="color:var(--tv)">Product · Sim racing</p>
+        <h2 class="pt">Tractivvity</h2>
+        <p class="hook">An app that shows sim racers exactly where they gain and lose time.</p>
+        <div class="why"><span>Why it matters to me</span><p>Sim racers spend hours chasing a tenth of a second, and almost all the data their game produces is thrown away. Tractivvity turns it into something a driver can act on: brake here, carry more speed there. I like that the work is honest. If a number is wrong, a driver practices the wrong thing, so getting it right really matters.</p></div>
+        <dl class="blocks">
+          <div><dt>What it is</dt><dd>Tractivvity records every lap a driver runs, starting with Gran Turismo 7, and turns the car's telemetry into lap comparisons, track maps and coaching, on the web and on the phone. Drivers can also watch races live.</dd></div>
+          <div><dt>What I did</dt><dd><ul>
+            <li><b>New sims:</b> recording laps from iRacing, Le Mans Ultimate and F1 25, so they show up in the app like GT7 laps.</li>
+            <li><b>Checking the data:</b> comparing every recorded channel with the game's own files.</li>
+            <li><b>Marketing:</b> short videos made from real lap data, campaigns, and tracked links.</li>
+          </ul></dd></div>
+          <div><dt>What I learned</dt><dd>Check every number against a second source. When I added iRacing, I matched each channel against the game's own recordings before calling it done.</dd></div>
+        </dl>
+        <div class="row"><a class="btn dark" href="https://www.tractivvity.com/" target="_blank" rel="noopener">Visit tractivvity.com ↗</a></div>
+      </div>
+      <div class="shots">
+        <figure><img src="img/tv-pro-09-lap-comparison.jpg" alt="Two laps of the Nürburgring compared, with a time gap chart" width="1400" height="801"><figcaption>Comparing two laps: the gap chart shows where time is won and lost.</figcaption></figure>
+        <div class="two">
+          <figure><img src="img/tv-pro-11-split-map.jpg" alt="A track map split into sectors" width="1400" height="788"><figcaption>Split map</figcaption></figure>
+          <figure><img src="img/tv-pro-12-ai-coach.jpg" alt="The AI coach explaining a lap" width="1400" height="788"><figcaption>AI coach</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Studio ================= -->
+<section class="psec" id="studio" style="--acc:var(--st)">
+  <div class="wrap">
+    <div class="detail flip">
+      <div class="txt">
+        <p class="eyebrow" style="color:var(--st)">Internal tool · Marketing</p>
+        <h2 class="pt">Tractivvity Studio</h2>
+        <p class="hook">Our team's marketing workspace: a city you fly through, with Claude built in.</p>
+        <div class="why"><span>Why it matters to me</span><p>A small team can't spend its days copying files between folders and tools. I built Studio so the repetitive parts of marketing take minutes, and people spend their time on the ideas. I also wanted it to be fun to open every morning, so it's a city instead of a list of menus.</p></div>
+        <dl class="blocks">
+          <div><dt>What it is</dt><dd>One place for our marketing. Each tower in the city is a page (Results, Videos, Skills, Generate and more), and the camera flies into the one you click. A side panel runs Claude with the same skills we use in the terminal.</dd></div>
+          <div><dt>What I did</dt><dd><ul>
+            <li><b>The city:</b> a 3D home screen built with three.js.</li>
+            <li><b>Claude inside:</b> it can make a video or plan a campaign on request, using our own skills.</li>
+            <li><b>Guard rails:</b> it reads the app's numbers but can't change them, and a person approves every post.</li>
+          </ul></dd></div>
+          <div><dt>What I learned</dt><dd>Giving an AI tools means deciding what it may not do. Studio's Claude can draft and read, but it can never approve its own work.</dd></div>
+        </dl>
+        <p class="note">Studio is an internal tool, so there's no public link. In the screenshot, the team's numbers are blurred.</p>
+      </div>
+      <div class="shots">
+        <figure><img src="img/studio.jpg" alt="Tractivvity Studio's 3D city with labeled towers" width="1000" height="900"><figcaption>The home screen: every tower is a page.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QuirkyBird ================= -->
+<section class="psec" id="quirkybird" style="--acc:var(--qb)">
+  <div class="wrap">
+    <div class="detail">
+      <div class="txt">
+        <p class="eyebrow" style="color:var(--qb)">Shop · Wildlife prints</p>
+        <h2 class="pt">QuirkyBird</h2>
+        <p class="hook">Our wildlife photos, printed for the wall.</p>
+        <div class="why"><span>Why it matters to me</span><p>Birds and wildlife are easy to walk past. Each of these photos is a moment someone waited for: an owl asleep in a tree hollow, a cardinal with berries. QuirkyBird is a way to share those moments and get people to notice the animals around them. My rule: don't sell anything I wouldn't want on my own wall.</p></div>
+        <dl class="blocks">
+          <div><dt>What it is</dt><dd>An online shop of 29 prints: songbirds, owls and hawks, water birds, and Lake Superior's cliffs and falls. Each print is made and shipped only when someone orders it, so nothing sits in a warehouse.</dd></div>
+          <div><dt>What I did</dt><dd><ul>
+            <li><b>Picked the photos:</b> 29 of 189, each checked for sharpness at full size.</li>
+            <li><b>Prepared the prints:</b> exact 3:2 crops, print-safe color, and only the sizes each photo stays sharp at (8×12 to 24×36 inches).</li>
+            <li><b>Built the store:</b> Shopify, Printful for printing and shipping, and Pinterest to help people find it.</li>
+          </ul></dd></div>
+          <div><dt>What I learned</dt><dd>Selling something physical is all in the details. A photo can look perfect on a screen and print with the wrong colors, so every file was converted for print before it went up.</dd></div>
+        </dl>
+        <div class="row"><a class="btn dark" href="https://quirkybird.shop/" target="_blank" rel="noopener">Visit the shop ↗</a></div>
+      </div>
+      <div class="prints">
+        <figure><img src="img/qb-190-cardinal-with-berries.jpg" alt="A cardinal with red berries" width="900" height="600"><figcaption>Cardinal with Berries</figcaption></figure>
+        <figure><img src="img/qb-176-screech-owl-sleeping.jpg" alt="A screech owl sleeping in a tree hollow" width="900" height="600"><figcaption>Screech Owl Sleeping</figcaption></figure>
+        <figure><img src="img/qb-070-waxwing-in-apple-blossom.jpg" alt="A cedar waxwing in apple blossom" width="900" height="600"><figcaption>Waxwing in Apple Blossom</figcaption></figure>
+        <figure><img src="img/qb-122-great-egret-on-duckweed.jpg" alt="A great egret on green duckweed" width="900" height="600"><figcaption>Great Egret on Duckweed</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="more">
+  <div class="wrap">
+    <div>
+      <h2>Want to see more?</h2>
+      <p>Play every version of Circle Chase, look around Tractivvity, or browse the prints.</p>
+      <div class="row" style="margin-top:16px">
+        <a class="btn dark" href="https://anderson00402.github.io/circle-chase/" target="_blank" rel="noopener">Circle Chase ↗</a>
+        <a class="btn" href="https://github.com/Anderson00402/circle-chase" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.tractivvity.com/" target="_blank" rel="noopener">Tractivvity ↗</a>
+        <a class="btn" href="https://quirkybird.shop/" target="_blank" rel="noopener">QuirkyBird ↗</a>
+      </div>
+      <p class="bye">Thanks for stopping by. Good bye!<span>Anderson Fritz · UX design class · Fall 2026</span></p>
+    </div>
+    <div class="qr"><img src="img/qr.png" alt="QR code that opens Circle Chase" width="128" height="128"><span>Scan to play Circle Chase</span></div>
+  </div>
+</footer>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function () {
+'use strict';
+var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id) { return document.getElementById(id); }
+function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
+var C = { ink: '#eef0f4', dim: '#a9afbd', faint: '#767d8d', line: '#2a2f3a', soft: '#181b22', good: '#2fd09a', early: '#5aaef0', late: '#ffb340', bad: '#ff6b8a', cc: '#ffd84a', bg: '#0f1115' };
+
+/* ===================== The game ===================== */
+var HALF = [
+  '##########','#o........','#.##.#####','#........#','###.#.##.#','###.#.##..','###.#.###.',
+  ' ...#.....','#####.###-',' .....##__','#####.####',' ...#.....','###.#.####','###.#....#',
+  '###.#.##.#','#.....##..','#.##.#####','#o........','##########'
+];
+var GRID = HALF.map(function (r) { return (r + r.split('').reverse().join('')).split(''); });
+var H = GRID.length, W = GRID[0].length;
+var DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+function opp(d) { return (d + 2) % 4; }
+function wrapX(x) { return ((x % W) + W) % W; }
+function cell(x, y) { return (y < 0 || y >= H) ? '#' : GRID[y][wrapX(x)]; }
+function walk(x, y) { var c = cell(x, y); return c !== '#' && c !== '-' && c !== '_'; }
+function canGo(x, y, d) { return d >= 0 && walk(x + DIRS[d][0], y + DIRS[d][1]); }
+function idx(x, y) { return y * W + wrapX(x); }
+
+var GHOSTS = [
+  { id: 'hunter', color: '#ff6f91', corner: [17, 1], pen: null, release: 0 },
+  { id: 'ambusher', color: '#ff8a3d', corner: [1, 1], pen: [8.6, 9], release: 1.5 },
+  { id: 'guard', color: '#3fe0b0', corner: [1, 17], pen: [9.5, 9], release: 4 },
+  { id: 'drifter', color: '#b9a2ff', corner: [17, 17], pen: [10.4, 9], release: 7 }
+];
+var START = [9, 15], EXIT = [9, 7], PEN_HOME = [9.5, 9];
+var SPEED = 5.6, SPEED_POW = 6.2, GHOST_PACE = 0.6, SCARED_PACE = 0.35;
+var CUES = [
+  { id: 'none', name: 'No signal' }, { id: 'blink', name: 'Classic blink' }, { id: 'bar', name: 'Timer bar' },
+  { id: 'fuse', name: 'Burning fuse' }, { id: 'ink', name: 'Ink refill' }, { id: 'walls', name: 'Red walls' }
+];
+var SKINS = ['Classic', 'Santa', 'Snowball', 'Pumpkin', 'Sweetheart', 'Easter Egg', 'Watermelon', 'Party'];
+var VERDICT = {
+  timely: { cls: 'o-timely', label: 'In time' }, early: { cls: 'o-early', label: 'Too early' },
+  late: { cls: 'o-late', label: 'Stayed too long' }, caught: { cls: 'o-caught', label: 'Caught' },
+  catch: { cls: 'o-catch', label: 'Ate a ghost' }, none: { cls: 'o-none', label: 'No chase' }, cut: { cls: 'o-cut', label: 'Cut short' }
+};
+
+var cv = $('cv'), ctx = cv.getContext('2d');
+var T = 26, DPR = 1, wallBlue = null, wallRed = null;
+var cue = store('cc-cue') || 'blink';
+if (!CUES.some(function (c) { return c.id === cue; })) cue = 'blink';
+var skin = store('cc-skin') || 'Classic';
+if (SKINS.indexOf(skin) < 0) skin = 'Classic';
+var soundOn = store('cc-sound'); if (soundOn === null) soundOn = true;
+
+var S, neighbours = [];
+(function buildGraph() {
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    var list = [];
+    if (walk(x, y)) for (var d = 0; d < 4; d++) {
+      var nx = wrapX(x + DIRS[d][0]), ny = y + DIRS[d][1];
+      if (ny >= 0 && ny < H && walk(nx, ny)) list.push(ny * W + nx);
+    }
+    neighbours.push(list);
+  }
+})();
+function bfs(from) {
+  var dist = new Int16Array(W * H).fill(-1), q = [from], h = 0;
+  dist[from] = 0;
+  while (h < q.length) { var c = q[h++], n = neighbours[c]; for (var i = 0; i < n.length; i++) if (dist[n[i]] < 0) { dist[n[i]] = dist[c] + 1; q.push(n[i]); } }
+  return dist;
+}
+function freshDots() {
+  var dots = new Uint8Array(W * H);
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { var c = GRID[y][x]; dots[y * W + x] = c === '.' ? 1 : c === 'o' ? 2 : 0; }
+  return dots;
+}
+function newGame() {
+  S = { phase: 'title', now: 0, score: 0, lives: 3, level: 1, dots: freshDots(), respawn: [],
+    power: { active: false, left: 0, total: 0, expiredAt: -99 }, trial: null, chain: 0,
+    player: null, ghosts: [], readyUntil: 0, dieAt: 0, approaches: {}, lastTile: -1, mouth: 0 };
+  resetPositions(); hud();
+}
+function resetPositions() {
+  S.player = { tx: START[0], ty: START[1], d: -1, p: 0, next: -1, face: 3 };
+  S.lastTile = idx(START[0], START[1]);
+  S.ghosts = GHOSTS.map(function (g) {
+    var o = { id: g.id, color: g.color, corner: g.corner, scared: false, tx: 0, ty: 0, d: 3, p: 0 };
+    if (!g.pen) { o.state = 'out'; o.tx = EXIT[0]; o.ty = EXIT[1]; }
+    else { o.state = 'pen'; o.px = g.pen[0]; o.py = g.pen[1]; o.releaseAt = S.now + g.release; }
+    return o;
+  });
+  S.approaches = {};
+}
+function pos(e) { return e.d < 0 ? [e.tx, e.ty] : [e.tx + DIRS[e.d][0] * e.p, e.ty + DIRS[e.d][1] * e.p]; }
+function ghostPos(g) {
+  if (g.state === 'out') return pos(g);
+  if (g.state === 'pen') return [g.px, g.py + (reduceMotion ? 0 : Math.sin(S.now * 5 + g.px) * 0.12)];
+  var k = Math.min(1, (S.now - g.l0) / g.ldur);
+  return [g.fx + (g.tox - g.fx) * k, g.fy + (g.toy - g.fy) * k];
+}
+function move(e, dist, onArrive) {
+  var guard = 0;
+  while (dist > 1e-9 && e.d >= 0 && guard++ < 8) {
+    var need = 1 - e.p;
+    if (dist < need) { e.p += dist; return; }
+    dist -= need; e.p = 0; e.tx = wrapX(e.tx + DIRS[e.d][0]); e.ty += DIRS[e.d][1]; onArrive(e);
+  }
+}
+function playerArrive(P) {
+  if (P.next >= 0 && canGo(P.tx, P.ty, P.next)) P.d = P.next;
+  else if (!canGo(P.tx, P.ty, P.d)) P.d = -1;
+  if (P.d >= 0) P.face = P.d;
+}
+function steer(dir) {
+  var P = S.player; if (!P) return;
+  P.next = dir;
+  if (P.d < 0) { if (canGo(P.tx, P.ty, dir)) { P.d = dir; P.face = dir; } }
+  else if (dir === opp(P.d) && P.p > 0) { P.tx = wrapX(P.tx + DIRS[P.d][0]); P.ty += DIRS[P.d][1]; P.p = 1 - P.p; P.d = dir; P.face = dir; }
+}
+function ghostTarget(g) {
+  var P = S.player, pt = [P.tx, P.ty];
+  if ((S.now % 25) < 5) return g.corner;
+  if (g.id === 'hunter') return pt;
+  if (g.id === 'ambusher') { var f = P.face >= 0 ? P.face : 3; return [pt[0] + DIRS[f][0] * 4, pt[1] + DIRS[f][1] * 4]; }
+  if (g.id === 'guard') { var dx = pt[0] - g.tx, dy = pt[1] - g.ty; return (dx * dx + dy * dy > 64) ? pt : g.corner; }
+  return [Math.floor(Math.random() * W), Math.floor(Math.random() * H)];
+}
+function ghostArrive(g) {
+  var opts = [];
+  for (var d = 0; d < 4; d++) if (d !== opp(g.d) && canGo(g.tx, g.ty, d)) opts.push(d);
+  if (!opts.length) { g.d = opp(g.d); return; }
+  if (g.scared || (g.id === 'drifter' && Math.random() < 0.5)) { g.d = opts[Math.floor(Math.random() * opts.length)]; return; }
+  var t = ghostTarget(g), best = opts[0], bd = 1e9;
+  for (var i = 0; i < opts.length; i++) {
+    var nx = g.tx + DIRS[opts[i]][0], ny = g.ty + DIRS[opts[i]][1], dd = (nx - t[0]) * (nx - t[0]) + (ny - t[1]) * (ny - t[1]);
+    if (dd < bd) { bd = dd; best = opts[i]; }
+  }
+  g.d = best;
+}
+function lerpTo(g, state, tox, toy, dur) { var p = ghostPos(g); g.fx = p[0]; g.fy = p[1]; g.tox = tox; g.toy = toy; g.l0 = S.now; g.ldur = dur; g.state = state; }
+
+/* power, trials, and a simplified copy of the study's scoring rules */
+function powerLeftSigned() { return S.power.active ? S.power.left : -(S.now - S.power.expiredAt); }
+function blinkOn() {
+  if (!S.power.active) return false;
+  var left = S.power.left; if (left > 2 || left <= 0) return false;
+  if (reduceMotion) return true;
+  var e = 2 - left, k = Math.floor(e / 0.45);
+  return k <= 4 && (e - k * 0.45) < 0.2;
+}
+function startPower() {
+  if (S.trial) finishTrial('cut');
+  var total = 4 + Math.random() * 4;
+  S.power = { active: true, left: total, total: total, expiredAt: -99 };
+  S.chain = 0; S.trial = { cue: cue, total: total, eats: 0, turns: [], died: null, endAt: null }; S.approaches = {};
+  S.ghosts.forEach(function (g) {
+    if (g.state === 'eyes') return;
+    g.scared = true;
+    if (g.state === 'out' && g.p > 0) { g.tx = wrapX(g.tx + DIRS[g.d][0]); g.ty += DIRS[g.d][1]; g.p = 1 - g.p; g.d = opp(g.d); }
+  });
+  sfx('power');
+}
+function endPower() {
+  S.power.active = false; S.power.expiredAt = S.now;
+  S.ghosts.forEach(function (g) { g.scared = false; });
+  if (S.trial) S.trial.endAt = S.now + 3;
+}
+function closeApproach(i) {
+  var ap = S.approaches[i]; if (!ap) return;
+  if (ap.chase && S.trial) S.trial.turns.push(ap.leftAtMin);
+  delete S.approaches[i];
+}
+function playerStep(from, to) {
+  var dt = S.dots[to];
+  if (dt === 1) { S.dots[to] = 0; S.score += 10; sfx('dot'); }
+  else if (dt === 2) { S.dots[to] = 0; S.score += 50; S.respawn.push({ i: to, at: S.now + 10 }); startPower(); }
+  if (!S.trial) return;
+  var dFrom = bfs(from), dTo = bfs(to);
+  S.ghosts.forEach(function (g, i) {
+    if (g.state !== 'out') { closeApproach(i); return; }
+    var gp = pos(g), gt = idx(Math.round(gp[0]), Math.round(gp[1])), a = dFrom[gt], b = dTo[gt];
+    if (a < 0 || b < 0) return;
+    var delta = b - a, ap = S.approaches[i];
+    if (!ap) {
+      if (S.power.active && g.scared && delta < 0 && b <= 6) ap = S.approaches[i] = { S: 0, minS: 0, leftAtMin: powerLeftSigned(), tMin: S.now, chase: false };
+      else return;
+    }
+    ap.S += delta;
+    if (ap.S < ap.minS) { ap.minS = ap.S; ap.leftAtMin = powerLeftSigned(); ap.tMin = S.now; if (-ap.minS >= 3) ap.chase = true; }
+    if (b > 6 || ap.S - ap.minS >= 1) closeApproach(i);
+  });
+}
+function finishTrial(reason) {
+  var t = S.trial; if (!t) return;
+  Object.keys(S.approaches).forEach(function (k) { closeApproach(k); });
+  S.trial = null;
+  var v, last = t.turns.length ? t.turns[t.turns.length - 1] : null;
+  if (reason === 'cut') v = 'cut';
+  else if (t.died === 'after') v = 'caught';
+  else if (last !== null) v = last > 2 ? 'early' : last >= 0.2 ? 'timely' : 'late';
+  else if (t.eats) v = 'catch';
+  else v = 'none';
+  var detail = 'Power lasted ' + t.total.toFixed(1) + ' s';
+  if (v === 'cut') detail = 'Cut short by another power dot, a lost life or a cleared maze, so it does not count';
+  else if (last !== null) detail += last >= 0 ? ', and you turned away with ' + last.toFixed(1) + ' s left' : ', and you were still chasing ' + (-last).toFixed(1) + ' s after it ended';
+  else if (v === 'catch') detail += '. You ate ' + t.eats + (t.eats === 1 ? ' ghost' : ' ghosts') + ', then had no chase to time';
+  else if (v === 'caught') detail += '. A ghost turned back and caught you';
+  else detail += '. You never closed in on a ghost';
+  showToast(VERDICT[v].label, detail);
+  if (v !== 'cut') sfx(v === 'timely' || v === 'catch' ? 'good' : v === 'none' ? null : 'bad');
+  addLog({ cue: t.cue, v: v, left: last, total: t.total, eats: t.eats });
+}
+
+var lastFrame = 0;
+function frame(ts) { requestAnimationFrame(frame); var dt = Math.min(0.05, (ts - lastFrame) / 1000 || 0); lastFrame = ts; update(dt); draw(); }
+function update(dt) {
+  if (S.phase === 'ready') { if (performance.now() > S.readyUntil) S.phase = 'play'; return; }
+  if (S.phase === 'dying') {
+    S.now += dt;
+    if (S.now - S.dieAt > 1.3) {
+      S.lives--; hud();
+      if (S.lives <= 0) { gameOver(); return; }
+      resetPositions(); S.phase = 'ready'; S.readyUntil = performance.now() + 1000;
+    }
+    return;
+  }
+  if (S.phase !== 'play') return;
+  S.now += dt;
+  var P = S.player;
+  if (S.power.active) { S.power.left -= dt; if (S.power.left <= 0) { S.power.left = 0; endPower(); } }
+  if (S.trial && S.trial.endAt !== null && S.now >= S.trial.endAt) finishTrial('done');
+  for (var r = S.respawn.length - 1; r >= 0; r--) if (S.now >= S.respawn[r].at) { S.dots[S.respawn[r].i] = 2; S.respawn.splice(r, 1); }
+  move(P, (S.power.active ? SPEED_POW : SPEED) * dt, playerArrive);
+  var pp = pos(P), tile = idx(Math.round(pp[0]), Math.round(pp[1]));
+  if (tile !== S.lastTile) { playerStep(S.lastTile, tile); S.lastTile = tile; }
+  if (P.d >= 0) S.mouth += dt;
+  Object.keys(S.approaches).forEach(function (k) { if (S.now - S.approaches[k].tMin > 0.5) closeApproach(k); });
+  S.ghosts.forEach(function (g) {
+    if (g.state === 'pen' && S.now >= g.releaseAt) lerpTo(g, 'leaving', EXIT[0], EXIT[1], 0.8);
+    else if (g.state === 'leaving' && S.now - g.l0 >= g.ldur) { g.state = 'out'; g.tx = EXIT[0]; g.ty = EXIT[1]; g.p = 0; g.d = Math.random() < 0.5 ? 1 : 3; }
+    else if (g.state === 'eyes' && S.now - g.l0 >= g.ldur) { g.state = 'pen'; g.px = PEN_HOME[0]; g.py = PEN_HOME[1]; g.releaseAt = S.now + 1.2; g.scared = false; }
+    else if (g.state === 'out') move(g, SPEED * (g.scared ? SCARED_PACE : GHOST_PACE) * dt, ghostArrive);
+  });
+  for (var i = 0; i < S.ghosts.length; i++) {
+    var g = S.ghosts[i]; if (g.state !== 'out' && g.state !== 'leaving') continue;
+    var gp = ghostPos(g), dx = Math.abs(gp[0] - pp[0]); dx = Math.min(dx, W - dx);
+    if (dx * dx + (gp[1] - pp[1]) * (gp[1] - pp[1]) > 0.42) continue;
+    if (g.scared) {
+      g.scared = false; lerpTo(g, 'eyes', PEN_HOME[0], PEN_HOME[1], 0.9);
+      S.chain++; S.score += 100 * Math.pow(2, S.chain); sfx('eat');
+      if (S.trial) { S.trial.eats++; S.approaches = {}; }
+    } else { die(); return; }
+  }
+  var left = false; for (var q = 0; q < S.dots.length; q++) if (S.dots[q] === 1) { left = true; break; }
+  if (!left) {
+    if (S.trial) finishTrial('cut');
+    S.level++; S.dots = freshDots(); S.respawn = []; S.power.active = false; resetPositions();
+    S.phase = 'ready'; S.readyUntil = performance.now() + 1200; showToast('Maze cleared', 'On to level ' + S.level);
+  }
+  hud();
+}
+function die() {
+  if (S.trial) { S.trial.died = S.power.active ? 'during' : 'after'; finishTrial(S.trial.died === 'during' ? 'cut' : 'done'); }
+  S.power.active = false; S.ghosts.forEach(function (g) { g.scared = false; });
+  S.phase = 'dying'; S.dieAt = S.now; sfx('die');
+}
+function gameOver() {
+  S.phase = 'over';
+  $('card-title').textContent = 'Game over: ' + S.score + ' points';
+  $('card-text').textContent = 'Your power-ups are scored below the board. Try another signal and see if you turn away in time more often.';
+  $('start').textContent = 'Play again';
+  $('card').hidden = false;
+}
+
+function sizeCanvas() {
+  var w = $('board').clientWidth - 16;
+  DPR = Math.min(2, window.devicePixelRatio || 1); T = w / W;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(T * H * DPR); cv.style.height = (T * H) + 'px';
+  wallBlue = wallLayer('#1c6cfc'); wallRed = wallLayer('#ff3b5c');
+}
+function wallLayer(color) {
+  var band = document.createElement('canvas'); band.width = cv.width; band.height = cv.height;
+  var c = band.getContext('2d'); c.scale(DPR, DPR);
+  var w = Math.max(1.5, T * 0.11);
+  function isW(x, y) { return x >= 0 && x < W && y >= 0 && y < H && GRID[y][x] === '#'; }
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    if (GRID[y][x] !== '#') continue;
+    var X = x * T, Y = y * T;
+    c.fillStyle = color; c.fillRect(X, Y, T, T);
+    var l = isW(x - 1, y) ? 0 : w, r = isW(x + 1, y) ? 0 : w, t = isW(x, y - 1) ? 0 : w, b = isW(x, y + 1) ? 0 : w;
+    c.clearRect(X + l, Y + t, T - l - r, T - t - b);
+    if (!l && !t && !isW(x - 1, y - 1)) c.fillRect(X, Y, w, w);
+    if (!r && !t && !isW(x + 1, y - 1)) c.fillRect(X + T - w, Y, w, w);
+    if (!l && !b && !isW(x - 1, y + 1)) c.fillRect(X, Y + T - w, w, w);
+    if (!r && !b && !isW(x + 1, y + 1)) c.fillRect(X + T - w, Y + T - w, w, w);
+  }
+  var out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height;
+  var o = out.getContext('2d');
+  o.shadowColor = color; o.shadowBlur = T * 0.45 * DPR; o.drawImage(band, 0, 0); o.shadowBlur = 0; o.drawImage(band, 0, 0);
+  return out;
+}
+function cx(x) { return (x + 0.5) * T; }
+function eachWrap(x, f) { f(x); if (x < 0.6) f(x + W); if (x > W - 1.6) f(x - W); }
+function wisp(c, x, y, r) {
+  c.beginPath(); c.moveTo(x - r, y); c.arc(x, y, r, Math.PI, 0);
+  c.quadraticCurveTo(x + r, y + r * 0.9, x + r * 0.55, y + r * 1.2);
+  c.quadraticCurveTo(x - r * 0.2, y + r * 0.85, x - r * 0.75, y + r * 0.6);
+  c.quadraticCurveTo(x - r * 1.02, y + r * 0.35, x - r, y); c.closePath();
+}
+function drawGhost(g) {
+  var p = ghostPos(g), r = T * 0.4, flash = cue === 'blink' && blinkOn();
+  eachWrap(p[0], function (gx) {
+    var x = cx(gx), y = cx(p[1]) - r * 0.15, look = g.d >= 0 ? DIRS[g.d] : [0, 0];
+    if (g.state === 'eyes') { eyes(x, y, r, look, '#fff', '#1c3a8a'); return; }
+    if (g.scared) {
+      wisp(ctx, x, y, r); ctx.fillStyle = 'rgba(143,211,255,0.12)'; ctx.fill();
+      if (cue === 'ink' && S.power.active) {
+        var frac = S.power.left / S.power.total, hgt = r * 2.25 * (1 - frac), top = y + r * 1.2 - hgt;
+        ctx.save(); wisp(ctx, x, y, r); ctx.clip(); ctx.fillStyle = g.color;
+        if (S.power.left < 2 && !reduceMotion) {
+          ctx.beginPath(); ctx.moveTo(x - r * 1.2, y + r * 1.4);
+          for (var k = 0; k <= 8; k++) ctx.lineTo(x - r * 1.2 + k * r * 0.3, top + Math.sin(S.now * 14 + k * 1.7) * r * 0.12);
+          ctx.lineTo(x + r * 1.2, y + r * 1.4); ctx.fill();
+        } else ctx.fillRect(x - r * 1.2, top, r * 2.4, hgt + r);
+        ctx.restore();
+      }
+      ctx.setLineDash([r * 0.32, r * 0.22]); ctx.lineWidth = Math.max(1.2, T * 0.07);
+      ctx.strokeStyle = flash ? '#ffffff' : '#8fd3ff'; wisp(ctx, x, y, r); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = flash ? '#ffffff' : '#8fd3ff';
+      ctx.beginPath(); ctx.arc(x - r * 0.35, y + r * 0.05, r * 0.11, 0, 7); ctx.arc(x + r * 0.35, y + r * 0.05, r * 0.11, 0, 7); ctx.fill();
+      return;
+    }
+    wisp(ctx, x, y, r); ctx.fillStyle = g.color; ctx.fill();
+    eyes(x, y, r, look, '#fff', '#10173a');
+  });
+}
+function eyes(x, y, r, look, white, pupil) {
+  ctx.fillStyle = white; ctx.beginPath();
+  ctx.ellipse(x - r * 0.35, y, r * 0.2, r * 0.26, 0, 0, 7); ctx.ellipse(x + r * 0.35, y, r * 0.2, r * 0.26, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = pupil; ctx.beginPath();
+  ctx.arc(x - r * 0.35 + look[0] * r * 0.08, y + look[1] * r * 0.1, r * 0.1, 0, 7);
+  ctx.arc(x + r * 0.35 + look[0] * r * 0.08, y + look[1] * r * 0.1, r * 0.1, 0, 7); ctx.fill();
+}
+function drawSkin(c, name, x, y, r, face, mouth) {
+  c.save();
+  var ang = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][face >= 0 ? face : 3];
+  function body(col) {
+    c.fillStyle = col; c.beginPath();
+    if (mouth > 0.02) { c.moveTo(x, y); c.arc(x, y, r, ang + mouth, ang + Math.PI * 2 - mouth); c.closePath(); } else c.arc(x, y, r, 0, Math.PI * 2);
+    c.fill();
+  }
+  if (name === 'Sweetheart') {
+    c.fillStyle = '#ff5c8a'; c.beginPath(); c.moveTo(x, y + r * 0.95);
+    c.bezierCurveTo(x - r * 1.5, y - r * 0.1, x - r * 0.6, y - r * 1.25, x, y - r * 0.4);
+    c.bezierCurveTo(x + r * 0.6, y - r * 1.25, x + r * 1.5, y - r * 0.1, x, y + r * 0.95); c.fill(); c.restore(); return;
+  }
+  var base = { Classic: '#ffd84a', Santa: '#e8384f', Snowball: '#f1f6ff', Pumpkin: '#ff8a2a', 'Easter Egg': '#c9b6ff', Watermelon: '#2fbf71', Party: '#ffd84a' }[name] || '#ffd84a';
+  body(base);
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip();
+  if (name === 'Watermelon') { c.fillStyle = '#ff4d6d'; c.beginPath(); c.arc(x, y, r * 0.78, 0, 7); c.fill(); c.fillStyle = '#1a1a1a'; [[-.3, -.2], [.25, -.3], [0, .25], [.35, .2], [-.3, .3]].forEach(function (s) { c.beginPath(); c.ellipse(x + s[0] * r, y + s[1] * r, r * 0.06, r * 0.1, 0.3, 0, 7); c.fill(); }); }
+  if (name === 'Pumpkin') { c.strokeStyle = 'rgba(150,60,0,.55)'; c.lineWidth = r * 0.12; [-0.45, 0, 0.45].forEach(function (k) { c.beginPath(); c.ellipse(x + k * r, y, r * 0.32, r, 0, 0, 7); c.stroke(); }); }
+  if (name === 'Snowball') { c.fillStyle = 'rgba(120,170,230,.45)'; c.beginPath(); c.arc(x + r * 0.35, y + r * 0.35, r * 0.9, 0, 7); c.fill(); }
+  if (name === 'Easter Egg') { c.strokeStyle = '#fff6a8'; c.lineWidth = r * 0.16; c.beginPath(); for (var k = -1; k <= 1; k += 0.25) c.lineTo(x + k * r, y + (Math.round(k * 4) % 2 ? -1 : 1) * r * 0.15); c.stroke(); c.strokeStyle = '#7fe3c4'; c.beginPath(); c.moveTo(x - r, y + r * 0.5); c.lineTo(x + r, y + r * 0.5); c.stroke(); }
+  if (name === 'Santa') { c.fillStyle = '#fff'; c.fillRect(x - r, y - r * 0.45, r * 2, r * 0.28); }
+  c.restore();
+  if (mouth > 0.02 && name !== 'Classic' && name !== 'Party') { c.fillStyle = '#000'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, r * 1.02, ang - mouth, ang + mouth); c.closePath(); c.fill(); }
+  if (name === 'Santa') { c.fillStyle = '#fff'; c.beginPath(); c.arc(x + r * 0.15, y - r * 1.05, r * 0.2, 0, 7); c.fill(); }
+  if (name === 'Pumpkin') { c.fillStyle = '#3fb34f'; c.fillRect(x - r * 0.1, y - r * 1.2, r * 0.2, r * 0.35); }
+  if (name === 'Party') {
+    c.fillStyle = '#b9a2ff'; c.beginPath(); c.moveTo(x - r * 0.45, y - r * 0.8); c.lineTo(x + r * 0.45, y - r * 0.8); c.lineTo(x + r * 0.05, y - r * 1.75); c.closePath(); c.fill();
+    c.fillStyle = '#ff6f91'; c.beginPath(); c.arc(x + r * 0.05, y - r * 1.75, r * 0.16, 0, 7); c.fill();
+  }
+  c.restore();
+}
+function drawFuse() {
+  if (!S.power.active) return;
+  var w = Math.max(1.5, T * 0.11), bw = W * T - w, bh = H * T - w, L = 2 * (bw + bh);
+  var frac = S.power.left / S.power.total, burned = (1 - frac) * L, hot = S.power.left < 2;
+  var x0 = w / 2, y0 = w / 2, x1 = W * T - w / 2, y1 = H * T - w / 2, mid = (x0 + x1) / 2;
+  function pt(d) {
+    var segs = [[mid, y0, x1, y0], [x1, y0, x1, y1], [x1, y1, x0, y1], [x0, y1, x0, y0], [x0, y0, mid, y0]];
+    for (var i = 0; i < segs.length; i++) { var s = segs[i], len = Math.hypot(s[2] - s[0], s[3] - s[1]); if (d <= len) return [s[0] + (s[2] - s[0]) * d / len, s[1] + (s[3] - s[1]) * d / len]; d -= len; }
+    return [mid, y0];
+  }
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(mid, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y1); ctx.lineTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(mid, y0);
+  ctx.setLineDash([0.001, burned, L, 0]);
+  var throb = hot && !reduceMotion ? 1 + 0.5 * Math.abs(Math.sin(S.now * 9)) : 1;
+  ctx.lineWidth = w * 1.8 * throb; ctx.strokeStyle = hot ? '#ffb84a' : '#ffe9a8';
+  ctx.shadowColor = hot ? '#ff6a00' : '#ffd84a'; ctx.shadowBlur = T * 0.6; ctx.stroke(); ctx.setLineDash([]);
+  var sp = pt(burned);
+  ctx.fillStyle = '#fff'; ctx.shadowColor = '#ff8a3d'; ctx.shadowBlur = T;
+  ctx.beginPath(); ctx.arc(sp[0], sp[1], T * 0.16 + (reduceMotion ? 0 : Math.random() * T * 0.06), 0, 7); ctx.fill();
+  ctx.fillStyle = '#ff3b5c'; ctx.shadowBlur = 0; ctx.fillRect(mid - T * 0.18, y0 - T * 0.1, T * 0.36, T * 0.3);
+  ctx.restore();
+}
+function drawBar() {
+  if (!S.power.active) return;
+  var x = T * 1.2, y = T * 0.18, w = T * (W - 2.4), h = T * 0.64, frac = S.power.left / S.power.total, hot = S.power.left < 2;
+  ctx.fillStyle = '#000'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = '#dbe7ff'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  ctx.fillStyle = hot ? (blinkOn() ? '#ffffff' : '#ffb84a') : '#8fd3ff';
+  ctx.fillRect(x + 2, y + 2, (w - 4) * frac, h - 4);
+  ctx.font = '600 ' + Math.round(T * 0.48) + 'px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+  var txt = S.power.left.toFixed(1) + 's';
+  ctx.strokeText(txt, x + w / 2, y + h / 2 + 1); ctx.fillText(txt, x + w / 2, y + h / 2 + 1);
+}
+function draw() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W * T, H * T);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cue === 'walls' && blinkOn() ? wallRed : wallBlue, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.strokeStyle = '#9fb0d6'; ctx.lineWidth = Math.max(1.5, T * 0.1); ctx.setLineDash([T * 0.14, T * 0.1]);
+  ctx.beginPath(); ctx.moveTo(9 * T, 8.5 * T); ctx.lineTo(11 * T, 8.5 * T); ctx.stroke(); ctx.setLineDash([]);
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    var d = S.dots[y * W + x]; if (!d) continue;
+    if (d === 1) { ctx.fillStyle = '#b9cdf6'; ctx.beginPath(); ctx.arc(cx(x), cx(y), T * 0.09, 0, 7); ctx.fill(); }
+    else {
+      var pr = T * (0.3 + (reduceMotion ? 0 : 0.04 * Math.sin(performance.now() / 180)));
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.2, T * 0.07);
+      ctx.beginPath(); ctx.arc(cx(x), cx(y), pr, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx(x) - pr * 1.4, cx(y)); ctx.lineTo(cx(x) + pr * 1.4, cx(y)); ctx.moveTo(cx(x), cx(y) - pr * 1.4); ctx.lineTo(cx(x), cx(y) + pr * 1.4); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx(x), cx(y), T * 0.09, 0, 7); ctx.fill();
+    }
+  }
+  if (cue === 'fuse') drawFuse();
+  if (S.phase !== 'dying' || S.now - S.dieAt < 0.4) S.ghosts.forEach(drawGhost);
+  var P = S.player, pp = pos(P), r = T * 0.42, mouth = P.d >= 0 ? 0.08 + 0.3 * Math.abs(Math.sin(S.mouth * 11)) : 0.12;
+  if (S.phase === 'dying') { var k = Math.min(1, (S.now - S.dieAt) / 1.1); r *= (1 - k); mouth = Math.min(Math.PI - 0.01, 0.12 + k * 3); }
+  if (r > 0.5) eachWrap(pp[0], function (px) { drawSkin(ctx, skin, cx(px), cx(pp[1]), r, P.face, skin === 'Sweetheart' ? 0 : mouth); });
+  if (cue === 'bar') drawBar();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (S.phase === 'ready') { ctx.font = '600 ' + Math.round(T * 0.7) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = '#ffd84a'; ctx.fillText('READY', W * T / 2, 11.5 * T); }
+  if (S.phase === 'paused') {
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W * T, H * T);
+    ctx.font = '600 ' + Math.round(T * 0.7) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = '#eef3ff'; ctx.fillText('PAUSED', W * T / 2, 11.5 * T);
+    ctx.font = '400 ' + Math.round(T * 0.42) + 'px Inter, sans-serif'; ctx.fillStyle = '#a4b3d8'; ctx.fillText('Press P or tap the board', W * T / 2, 12.7 * T);
+  }
+}
+
+function hud() {
+  $('score').textContent = S.score; $('level').textContent = S.level;
+  var l = $('lives'); if (l.childElementCount !== 3) l.innerHTML = '<i></i><i></i><i></i>';
+  for (var i = 0; i < 3; i++) l.children[i].className = i < S.lives ? '' : 'gone';
+}
+var toastTimer = 0;
+function showToast(a, b) {
+  $('toast-a').textContent = a; $('toast-b').textContent = b; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; }, 3400);
+}
+var logItems = store('cc-log') || [];
+function cueName(id) { for (var i = 0; i < CUES.length; i++) if (CUES[i].id === id) return CUES[i].name; return id; }
+function addLog(e) { logItems.unshift(e); logItems = logItems.slice(0, 40); store('cc-log', logItems); renderLog(); }
+function renderLog() {
+  var ul = $('log');
+  if (!logItems.length) { ul.innerHTML = '<li class="empty">Each power-up you play is scored here: in time, too early, stayed too long, or caught.</li>'; return; }
+  ul.innerHTML = '';
+  logItems.forEach(function (e) {
+    var li = document.createElement('li'), v = VERDICT[e.v] || VERDICT.none;
+    var pill = document.createElement('span'); pill.className = 'pill ' + v.cls; pill.textContent = v.label;
+    var name = document.createElement('span'); name.textContent = cueName(e.cue);
+    var num = document.createElement('em');
+    num.textContent = e.left !== null && e.left !== undefined ? (e.left >= 0 ? e.left.toFixed(1) + ' s left' : (-e.left).toFixed(1) + ' s late') : e.total.toFixed(1) + ' s power';
+    li.appendChild(pill); li.appendChild(name); li.appendChild(num); ul.appendChild(li);
+  });
+}
+$('clear-log').addEventListener('click', function () { logItems = []; store('cc-log', logItems); renderLog(); });
+
+var actx = null;
+function tone(f, dur, type, vol, f2, delay) {
+  if (!soundOn || !actx) return;
+  var t0 = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+  o.type = type || 'square'; o.frequency.setValueAtTime(f, t0);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  g.gain.setValueAtTime(vol || 0.04, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+var dotFlip = false;
+function sfx(kind) {
+  if (!kind) return;
+  if (kind === 'dot') { dotFlip = !dotFlip; tone(dotFlip ? 520 : 660, 0.05, 'square', 0.025); }
+  if (kind === 'power') tone(220, 0.35, 'sawtooth', 0.04, 880);
+  if (kind === 'eat') tone(300, 0.25, 'square', 0.05, 1400);
+  if (kind === 'die') tone(700, 1.0, 'triangle', 0.07, 80);
+  if (kind === 'good') { tone(660, 0.12, 'sine', 0.06); tone(990, 0.18, 'sine', 0.06, null, 0.1); }
+  if (kind === 'bad') { tone(330, 0.15, 'sine', 0.05); tone(220, 0.25, 'sine', 0.05, null, 0.12); }
+}
+function setSound(on) { soundOn = on; store('cc-sound', on); $('sound').textContent = on ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', on ? 'true' : 'false'); }
+$('sound').addEventListener('click', function () { setSound(!soundOn); });
+
+var KEYS = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3, W: 0, D: 1, S: 2, A: 3 };
+var boardVisible = true;
+function active() { return S.phase === 'play' || S.phase === 'ready' || S.phase === 'paused' || S.phase === 'dying'; }
+window.addEventListener('keydown', function (e) {
+  if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (!active() || !boardVisible) return;
+  if (e.key in KEYS) { e.preventDefault(); if (S.phase === 'paused') S.phase = 'play'; steer(KEYS[e.key]); }
+  else if (e.key === 'p' || e.key === 'P') S.phase = S.phase === 'paused' ? 'play' : (S.phase === 'play' ? 'paused' : S.phase);
+  else if (e.key === 'm' || e.key === 'M') setSound(!soundOn);
+});
+var touch = null;
+cv.addEventListener('touchstart', function (e) { var t = e.touches[0]; touch = [t.clientX, t.clientY]; }, { passive: true });
+cv.addEventListener('touchmove', function (e) { if (active()) e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchend', function (e) {
+  if (!touch) return; var t = e.changedTouches[0], dx = t.clientX - touch[0], dy = t.clientY - touch[1]; touch = null;
+  if (S.phase === 'paused') S.phase = 'play';
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+  steer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+});
+cv.addEventListener('click', function () { if (S.phase === 'paused') S.phase = 'play'; });
+document.querySelectorAll('.pad button').forEach(function (b) { b.addEventListener('click', function () { if (S.phase === 'paused') S.phase = 'play'; steer(+b.dataset.dir); }); });
+function startGame() {
+  try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; }
+  if (S.phase === 'over') newGame();
+  if (S.phase === 'title' || S.phase === 'over' || S.phase === 'paused') { $('card').hidden = true; S.phase = 'ready'; S.readyUntil = performance.now() + 1100; }
+  $('start').textContent = 'Play';
+}
+$('start').addEventListener('click', startGame);
+document.querySelectorAll('[data-play]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    $('game').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { boardVisible = true; startGame(); }, reduceMotion ? 0 : 650);
+  });
+});
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (es) {
+    boardVisible = es[0].isIntersecting;
+    if (!boardVisible && (S.phase === 'play' || S.phase === 'ready')) S.phase = 'paused';
+  }, { threshold: 0.35 }).observe($('board'));
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden && S.phase === 'play') S.phase = 'paused'; });
+
+var chipBox = $('cue-chips');
+CUES.forEach(function (c) {
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.name; b.dataset.cue = c.id;
+  b.setAttribute('aria-pressed', c.id === cue ? 'true' : 'false');
+  b.addEventListener('click', function () {
+    cue = c.id; store('cc-cue', cue);
+    chipBox.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.cue === cue ? 'true' : 'false'); });
+  });
+  chipBox.appendChild(b);
+});
+var skinSel = $('skin');
+SKINS.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; if (n === skin) o.selected = true; skinSel.appendChild(o); });
+skinSel.addEventListener('change', function () { skin = skinSel.value; store('cc-skin', skin); paintSkins(); });
+
+newGame(); sizeCanvas(); setSound(soundOn); renderLog();
+var rs = 0; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(sizeCanvas, 120); });
+requestAnimationFrame(function (t) { lastFrame = t; frame(t); });
+
+/* ===================== Problem ===================== */
+document.querySelectorAll('[data-timer]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    $('timer-img').src = b.dataset.timer;
+    $('timer-img').alt = b.dataset.timer.indexOf('19') > 0 ? 'The timer bar flashing at 1.9 seconds left' : 'A timer bar in the top wall reading 5.4 seconds';
+    document.querySelectorAll('[data-timer]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+});
+$('cut').addEventListener('input', function () { $('compare').style.setProperty('--cut', this.value + '%'); });
+(function () {
+  var box = $('compare'), down = false;
+  function set(e) { var r = box.getBoundingClientRect(), v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); $('cut').value = v; box.style.setProperty('--cut', v + '%'); }
+  box.addEventListener('pointerdown', function (e) { down = true; box.setPointerCapture(e.pointerId); set(e); });
+  box.addEventListener('pointermove', function (e) { if (down) set(e); });
+  box.addEventListener('pointerup', function () { down = false; });
+})();
+
+/* ===================== Build log ===================== */
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+var COMMITS = { 0: 1, 2: 18, 5: 2, 7: 158, 8: 14, 9: 95, 21: 2, 23: 4 };
+var MILESTONES = [
+  { day: 0, date: 'Nov 9', title: 'First playable game', text: 'One HTML file with a circle, dots, a maze and ghosts. The whole public game still lives in that single file.', items: [] },
+  { day: 2, date: 'Nov 11', title: 'Neon maze, sounds, and room for classmates', text: 'The game got its look and its first fun branches, and classmates got a way to make their own versions.', items: ['The neon maze, a chomping mouth, and the power timer.', 'Power dots hum louder as you get close.', 'Launchers for Mac and Windows, and a how-to README for pull requests.', 'Scream and fortnite branches: screaming ghosts, an evil laugh, and sound clips.'] },
+  { day: 5, date: 'Nov 14', title: 'A home page for every version', text: 'GitHub Actions now builds a playable tab for every branch and every open pull request, so anyone can try any idea from one link.', items: [] },
+  { day: 7, date: 'Nov 16', title: 'The big build day', text: 'The busiest day by far. The public game got a red-wall prototype and play stats, and the study app was built from scratch.', items: ['Maze walls blink red as the power runs out.', 'Play stats: survival time and when players stop chasing.', 'Study app in SvelteKit and Convex: five mazes, 13 signals, replays, a dashboard, and a bot simulator.'] },
+  { day: 8, date: 'Nov 17', title: 'Survival clock', text: 'A Time box above the board counts how long you survive. Pauses never count.', items: [] },
+  { day: 9, date: 'Nov 18', title: 'Study day', text: 'The versions were reorganized for a fair comparison, and the first participant played.', items: ['The control is the default game. Each prototype changes exactly one thing.', 'Slower ghosts in every version: 60% of your speed, 35% when scared.', 'Seven free skins.', 'Play stats go live.', 'The first participant plays ink refill and rates it 7 of 7 for clarity.'] },
+  { day: 10, date: 'Nov 19', title: 'Beta poster', text: 'A phone-sized poster invites people to play the beta, try the fun modes and skins, and tell me what to fix.', items: [], img: 'img/beta-poster.png' },
+  { day: 21, date: 'Nov 30', title: 'Pilot session', text: 'The second participant played 18 runs and 115 power-ups across four signals: no signal, timer bar, ink refill and burning fuse.', items: [] },
+  { day: 23, date: 'Dec 2', title: 'Hand-off kit', text: 'One command exports everything a research partner needs.', items: ['A Word report, CSV files, and pictures and clips of key moments.', 'Each clip scored 1 to 10 for how well it shows the problem or the fix.'] }
+];
+var track = $('track'), X0 = 40, X1 = 920, DAYS = 24, BASE = 150, MAXC = 158, BAR_H = 96;
+function dx(day) { return X0 + day * (X1 - X0) / (DAYS - 1); }
+(function () {
+  el('line', { x1: X0, x2: X1, y1: BASE, y2: BASE, stroke: '#1c6cfc', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, track);
+  for (var d = 0; d < DAYS; d++) {
+    var c = COMMITS[d] || 0;
+    el('line', { x1: dx(d), x2: dx(d), y1: BASE + 6, y2: BASE + 11, stroke: C.line, 'stroke-width': 1.5 }, track);
+    if (!c) continue;
+    var h = Math.max(3, c / MAXC * BAR_H);
+    el('rect', { x: dx(d) - 9, y: BASE - 14 - h, width: 18, height: h, rx: 3, fill: '#2f3542' }, track);
+    el('text', { x: dx(d), y: BASE - 20 - h, 'text-anchor': 'middle', 'font-size': 12, fill: C.dim }, track).textContent = c;
+  }
+  [['Nov 9', 0], ['Nov 16', 7], ['Nov 23', 14], ['Nov 30', 21], ['Dec 2', 23]].forEach(function (l) {
+    el('text', { x: dx(l[1]), y: BASE + 28, 'text-anchor': 'middle', 'font-size': 12, fill: C.faint }, track).textContent = l[0];
+  });
+  el('text', { x: X0, y: 20, 'font-size': 12, fill: C.faint }, track).textContent = 'Commits per day, all branches';
+  MILESTONES.forEach(function (m, i) {
+    var g = el('g', { class: 'ms', tabindex: 0, role: 'button', 'aria-label': m.date + ': ' + m.title }, track);
+    el('circle', { class: 'ring', cx: dx(m.day), cy: BASE + 50, r: 13, fill: 'transparent', stroke: 'transparent', 'stroke-width': 2 }, g);
+    el('line', { x1: dx(m.day), x2: dx(m.day), y1: BASE + 12, y2: BASE + 40, stroke: C.line, 'stroke-dasharray': '2 3' }, g);
+    el('circle', { class: 'pel', cx: dx(m.day), cy: BASE + 50, r: 7, fill: C.ink }, g);
+    g.addEventListener('click', function () { pick(i); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+  });
+  var runner = el('g', { id: 'runner' }, track);
+  el('circle', { cx: 0, cy: BASE + 50, r: 11, fill: '#ffd84a' }, runner);
+  el('path', { d: 'M0 ' + (BASE + 50) + ' L12 ' + (BASE + 43) + ' L12 ' + (BASE + 57) + ' Z', fill: C.bg }, runner);
+})();
+var msIndex = 0;
+function pick(i) {
+  msIndex = Math.max(0, Math.min(MILESTONES.length - 1, i));
+  var m = MILESTONES[msIndex];
+  $('runner').setAttribute('transform', 'translate(' + dx(m.day) + ' 0)');
+  track.querySelectorAll('.ms .pel').forEach(function (p, k) { p.setAttribute('fill', k < msIndex ? C.line : k === msIndex ? 'transparent' : C.ink); });
+  var c = COMMITS[m.day] || 0, box = $('log-detail');
+  box.innerHTML = '<div class="when">' + m.date + ', 2026<b>' + c + '</b>' + (c === 1 ? 'commit' : 'commits') + ' that day</div><div><h3></h3><p class="t" style="color:var(--dim)"></p><ul></ul></div>';
+  box.querySelector('h3').textContent = m.title; box.querySelector('.t').textContent = m.text;
+  var ul = box.querySelector('ul'); m.items.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+  if (!m.items.length) ul.remove();
+  if (m.img) { var im = document.createElement('img'); im.src = m.img; im.alt = 'The Circle Chase beta poster'; im.style.cssText = 'max-width:160px;border-radius:10px;margin-top:12px;display:block'; box.lastChild.appendChild(im); }
+  $('ms-prev').disabled = msIndex === 0; $('ms-next').disabled = msIndex === MILESTONES.length - 1;
+}
+$('ms-prev').addEventListener('click', function () { pick(msIndex - 1); });
+$('ms-next').addEventListener('click', function () { pick(msIndex + 1); });
+pick(3);
+
+/* ===================== Versions ===================== */
+var PLAY = 'https://anderson00402.github.io/circle-chase/?v=';
+var VERSIONS = [
+  { group: 'Control', items: [['control', 'The default game, the control for the study: no power timer, the ghosts just flash white as the power runs out, power lasts 6 s on level 1 but 1 s by level 9, and one ghost is the same yellow as you.']] },
+  { group: 'Prototypes', items: [
+    ['timer', 'All the fixes together: a power timer bar, ghosts that blink back to their own color faster and faster, power that never lasts under 2 s, and no ghost the same yellow as you.'],
+    ['timer-bar', 'The default game plus one fix: a bar in the top wall drains as the power runs out and shows the seconds left, then turns amber and blinks in the last 2 seconds.'],
+    ['ghost-blink', 'The default game plus one fix: in the last 3 seconds the scared ghosts blink back to their own color, faster and faster.'],
+    ['maze-blink', "The default game plus one fix: in the last 2 seconds the maze walls blink red with the ghosts' white flashes."],
+    ['ink-refill', "The default game plus one fix: each scared ghost's own color rises back up inside its outline as the power runs out."],
+    ['burning-fuse', "The default game plus one fix: the maze's outer wall becomes a fuse that burns down and pops at the top when time is up."]
+  ] },
+  { group: 'Fun modes', items: [
+    ['play-as-ghost', 'You steer the pink ghost and the computer plays the circle. Catch it 3 times before it eats every dot.'],
+    ['two-player', 'Two players on one keyboard: WASD against the arrow keys. Most points wins.'],
+    ['dash', 'Shift, X or a tap gives a short burst of speed, then it takes 3 seconds to recharge.'],
+    ['fog', 'The maze is dark except the light around your circle. A power dot lights up everything for a few seconds.'],
+    ['Scream', 'Scared ghosts scream when you eat a power dot, and an evil laugh warns you the power is about to run out.'],
+    ['fortnite', 'Two sound clips: one gets louder as you near a power dot, and another plays when you eat one.']
+  ] }
+];
+var vchips = $('vchips');
+VERSIONS.forEach(function (grp) {
+  var box = document.createElement('div'); box.className = 'vgroup';
+  var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = grp.group; box.appendChild(lab);
+  var row = document.createElement('div'); row.className = 'chips'; box.appendChild(row);
+  grp.items.forEach(function (it) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip vchip mono'; b.textContent = it[0]; b.dataset.v = it[0];
+    b.addEventListener('click', function () { showVersion(it[0]); }); row.appendChild(b);
+  });
+  vchips.appendChild(box);
+});
+function showVersion(name) {
+  var found = null, grp = null;
+  VERSIONS.forEach(function (g) { g.items.forEach(function (it) { if (it[0] === name) { found = it; grp = g; } }); });
+  vchips.querySelectorAll('.vchip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === name ? 'true' : 'false'); });
+  var d = $('vdetail'); d.innerHTML = '<span class="kind"></span><h3></h3><p></p><a class="btn dark play" target="_blank" rel="noopener">Play this version</a>';
+  d.querySelector('.kind').textContent = grp.group === 'Prototypes' ? 'Prototype' : grp.group === 'Fun modes' ? 'Fun mode' : 'Control';
+  d.querySelector('h3').textContent = found[0]; d.querySelector('p').textContent = found[1];
+  d.querySelector('a').href = PLAY + encodeURIComponent(found[0]);
+}
+showVersion('control');
+function paintSkins() {
+  var row = $('skin-row');
+  if (!row.childElementCount) SKINS.forEach(function (n) {
+    var f = document.createElement('figure'), c = document.createElement('canvas'), cap = document.createElement('figcaption');
+    c.width = 96; c.height = 96; c.style.cursor = 'pointer'; c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Use the ' + n + ' skin');
+    cap.textContent = n; f.appendChild(c); f.appendChild(cap); row.appendChild(f);
+    function use() { skin = n; skinSel.value = n; store('cc-skin', n); paintSkins(); }
+    c.addEventListener('click', use); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); use(); } });
+  });
+  row.querySelectorAll('canvas').forEach(function (c, i) {
+    var x = c.getContext('2d'); x.clearRect(0, 0, 96, 96); drawSkin(x, SKINS[i], 48, 54, 26, 1, SKINS[i] === 'Sweetheart' ? 0 : 0.45);
+    c.style.borderColor = SKINS[i] === skin ? C.cc : 'transparent';
+  });
+}
+paintSkins();
+
+/* ===================== Signal videos ===================== */
+var CUE_CARDS = [
+  ['ref-A-none', 'A', 'No signal', 'ref', 'Nothing shows how much power is left. Players have to guess.'],
+  ['ref-B-classic-blink', 'B', 'Classic blink', 'ref', "The genre's usual warning: scared ghosts blink white five times in the last 2 seconds."],
+  ['00-timer-bar', '0', 'Timer bar', 'base', 'A bar over the top wall drains with the power, with the seconds written on it.'],
+  ['01-ink-refill', '1', 'Ink refill', 'idea', "Each scared ghost's own color rises back up inside it as the power runs out."],
+  ['02-clock-halos', '2', 'Clock halos', 'idea', 'Each scared ghost wears a ring that empties clockwise like a clock hand.'],
+  ['03-burning-fuse', '3', 'Burning fuse', 'idea', 'The outer wall is a fuse. The bright stretch still to burn is the time left.'],
+  ['04-wall-tide', '4', 'Wall tide', 'idea', 'The walls light up, then the maze color floods back in toward the middle.'],
+  ['05-heartbeat', '5', 'Heartbeat', 'idea', 'The board edges beat like a heart that races as the power runs out.'],
+  ['06-waking-ghosts', '6', 'Ghosts waking up', 'idea', 'Scared ghosts start flat with closed eyes and rise as the power runs out.'],
+  ['07-pen-hourglass', '7', 'Pen hourglass', 'idea', 'An hourglass in the ghost pen runs out of sand with the power.'],
+  ['08-deflating-player', '8', 'Deflating player', 'idea', 'A ring of ten sparks around you goes out one by one, like a clock.'],
+  ['09-final-count', '9', 'Final count', 'idea', 'Nothing at first, then a big 3, 2, 1 lands next to you, one per second.'],
+  ['10-dot-sweep', '10', 'Dot sweep', 'idea', 'A clock hand sweeps the board. The part still lit is the time left.']
+];
+var ROLE = { ref: 'Reference', base: 'Baseline', idea: 'New idea' };
+var grid = $('cue-grid'), allOn = false;
+CUE_CARDS.forEach(function (c) {
+  var card = document.createElement('button'); card.type = 'button'; card.className = 'cue'; card.dataset.role = c[3];
+  card.setAttribute('aria-label', 'Play the ' + c[2] + ' clip');
+  var v = document.createElement('video'); v.src = 'cues/' + c[0] + '.mp4#t=4.5'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+  v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+  var meta = document.createElement('div'); meta.className = 'meta';
+  meta.innerHTML = '<b><span class="nm"></span><span class="cd"></span></b><span class="role ' + c[3] + '"></span><p></p>';
+  meta.querySelector('.nm').textContent = c[2]; meta.querySelector('.cd').textContent = c[1];
+  meta.querySelector('.role').textContent = ROLE[c[3]]; meta.querySelector('p').textContent = c[4];
+  card.appendChild(v); card.appendChild(meta); grid.appendChild(card);
+  function play() { v.play().then(function () { card.classList.add('playing'); }).catch(function () {}); }
+  function stop() { v.pause(); card.classList.remove('playing'); }
+  card.addEventListener('mouseenter', function () { if (!allOn) play(); });
+  card.addEventListener('mouseleave', function () { if (!allOn) stop(); });
+  card.addEventListener('click', function () { if (v.paused) play(); else stop(); });
+});
+$('play-all').addEventListener('click', function () {
+  allOn = !allOn; this.textContent = allOn ? 'Stop all' : 'Play all';
+  grid.querySelectorAll('.cue').forEach(function (card) {
+    var v = card.querySelector('video');
+    if (allOn && !card.hidden) { v.currentTime = 0; v.play().then(function () { card.classList.add('playing'); }).catch(function () {}); }
+    else { v.pause(); card.classList.remove('playing'); }
+  });
+});
+$('cue-filter').querySelectorAll('.chip').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = b.dataset.f;
+    $('cue-filter').querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    grid.querySelectorAll('.cue').forEach(function (card) { card.hidden = !(f === 'all' || card.dataset.role === f); if (card.hidden) { card.querySelector('video').pause(); card.classList.remove('playing'); } });
+  });
+});
+
+/* ===================== Scoring slider ===================== */
+var zones = $('zones'), ZX0 = 20, ZX1 = 580, LMAX = 8, LMIN = -1;
+function zx(left) { return ZX0 + (LMAX - left) / (LMAX - LMIN) * (ZX1 - ZX0); }
+[[LMAX, 2, C.early, 'Too early'], [2, 0.2, C.good, 'In time'], [0.2, LMIN, C.late, 'Too late']].forEach(function (z) {
+  el('rect', { x: zx(z[0]), y: 34, width: zx(z[1]) - zx(z[0]), height: 26, fill: z[2], opacity: 0.9 }, zones);
+  el('text', { x: (zx(z[0]) + zx(z[1])) / 2, y: 26, 'text-anchor': 'middle', 'font-size': 13, fill: z[2] }, zones).textContent = z[3];
+});
+el('line', { x1: zx(0), x2: zx(0), y1: 30, y2: 70, stroke: C.ink, 'stroke-width': 2 }, zones);
+[8, 6, 4, 2, 0, -1].forEach(function (v) { el('text', { x: zx(v), y: 84, 'text-anchor': 'middle', 'font-size': 12, fill: C.dim }, zones).textContent = v === 0 ? 'power ends' : (v > 0 ? v + ' s left' : '1 s after'); });
+el('text', { x: zx(1.1), y: 108, 'text-anchor': 'middle', 'font-size': 11, fill: C.faint }, zones).textContent = '0.2 to 2 s left';
+var zmark = el('g', {}, zones);
+function updateTurn() {
+  var v = +$('turn').value, txt, color;
+  if (v > 2) { color = C.early; txt = 'Too early. You gave up with ' + v.toFixed(1) + ' s of power you could still have used.'; }
+  else if (v >= 0.2) { color = C.good; txt = 'In time. You chased right up to the end and got out before the ghosts turned back. A good signal should make this easy.'; }
+  else if (v >= 0) { color = C.late; txt = 'Too late. With under 0.2 s left there was no time to get away.'; }
+  else { color = C.bad; txt = 'Too late. You were still chasing ' + (-v).toFixed(1) + ' s after the power ended. If a ghost catches you in the next 3 s, it counts as caught.'; }
+  $('turn-val').textContent = v >= 0 ? v.toFixed(1) + ' s' : (-v).toFixed(1) + ' s late'; $('turn-val').style.color = color;
+  $('turn-text').textContent = txt;
+  zmark.innerHTML = '';
+  el('circle', { cx: zx(v), cy: 47, r: 8, fill: '#ffd84a', stroke: C.bg, 'stroke-width': 2 }, zmark);
+}
+$('turn').addEventListener('input', updateTurn); updateTurn();
+
+/* ===================== Results charts ===================== */
+var tip = $('tip');
+function showTip(e, text) { tip.textContent = text; tip.hidden = false; tip.style.left = Math.min(window.innerWidth - 220, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
+function hideTip() { tip.hidden = true; }
+var OUT = [['In time', C.good], ['Too early', C.early], ['Stayed too long', C.late], ['Caught', C.bad]];
+var DEC = [['No signal', [1, 1, 1, 2]], ['Timer bar', [3, 2, 1, 1]], ['Ink refill', [1, 3, 2, 1]], ['Burning fuse', [0, 1, 1, 1]]];
+(function () {
+  var svg = $('chart-dec'), L = 120, R = 540, top = 20, rowH = 44, max = 7;
+  function sx(v) { return L + v / max * (R - L); }
+  for (var g = 0; g <= max; g++) {
+    el('line', { x1: sx(g), x2: sx(g), y1: top - 6, y2: top + rowH * DEC.length - 8, stroke: C.line }, svg);
+    el('text', { x: sx(g), y: top + rowH * DEC.length + 10, 'text-anchor': 'middle', 'font-size': 12, fill: C.dim }, svg).textContent = g;
+  }
+  el('text', { x: (L + R) / 2, y: top + rowH * DEC.length + 30, 'text-anchor': 'middle', 'font-size': 12, fill: C.faint }, svg).textContent = 'decisions';
+  DEC.forEach(function (row, i) {
+    var y = top + i * rowH, acc = 0, total = row[1].reduce(function (a, b) { return a + b; }, 0);
+    el('text', { x: L - 12, y: y + 17, 'text-anchor': 'end', 'font-size': 14, fill: C.ink }, svg).textContent = row[0];
+    row[1].forEach(function (n, k) {
+      if (!n) return;
+      var r = el('rect', { x: sx(acc) + 1, y: y, width: Math.max(0, sx(acc + n) - sx(acc) - 2), height: 26, rx: 4, fill: OUT[k][1] }, svg);
+      r.addEventListener('mousemove', function (e) { showTip(e, row[0] + ': ' + n + ' ' + OUT[k][0].toLowerCase() + ' of ' + total); });
+      r.addEventListener('mouseleave', hideTip);
+      acc += n;
+    });
+    el('text', { x: sx(acc) + 8, y: y + 18, 'font-size': 13, fill: C.dim, 'font-family': 'IBM Plex Mono, monospace' }, svg).textContent = row[1][0] + '/' + total + ' in time';
+  });
+  var lg = $('legend-dec');
+  OUT.forEach(function (o) { var s = document.createElement('span'); s.innerHTML = '<i></i>'; s.firstChild.style.background = o[1]; s.appendChild(document.createTextNode(o[0])); lg.appendChild(s); });
+})();
+var CLAR = [['No signal', [2, 1]], ['Timer bar', [6]], ['Ink refill', [7, 6, 6]], ['Burning fuse', [5, 7, 7]]];
+(function () {
+  var svg = $('chart-clar'), L = 110, R = 370, top = 20, rowH = 44;
+  function sx(v) { return L + (v - 1) / 6 * (R - L); }
+  for (var g = 1; g <= 7; g++) {
+    el('line', { x1: sx(g), x2: sx(g), y1: top - 6, y2: top + rowH * CLAR.length - 8, stroke: C.line }, svg);
+    el('text', { x: sx(g), y: top + rowH * CLAR.length + 10, 'text-anchor': 'middle', 'font-size': 12, fill: C.dim }, svg).textContent = g;
+  }
+  el('text', { x: sx(1), y: top + rowH * CLAR.length + 30, 'font-size': 12, fill: C.faint }, svg).textContent = 'not at all';
+  el('text', { x: sx(7), y: top + rowH * CLAR.length + 30, 'text-anchor': 'end', 'font-size': 12, fill: C.faint }, svg).textContent = 'completely';
+  CLAR.forEach(function (row, i) {
+    var y = top + i * rowH + 13, mean = row[1].reduce(function (a, b) { return a + b; }, 0) / row[1].length, seen = {};
+    el('text', { x: L - 12, y: y + 5, 'text-anchor': 'end', 'font-size': 14, fill: C.ink }, svg).textContent = row[0];
+    row[1].forEach(function (v) {
+      var off = (seen[v] = (seen[v] || 0) + 1) - 1;
+      var c = el('circle', { cx: sx(v) + off * 7 - (off ? 3 : 0), cy: y, r: 6, fill: C.early, 'fill-opacity': 0.75, stroke: C.bg, 'stroke-width': 1.5 }, svg);
+      c.addEventListener('mousemove', function (e) { showTip(e, row[0] + ': an answer of ' + v); });
+      c.addEventListener('mouseleave', hideTip);
+    });
+    el('line', { x1: sx(mean), x2: sx(mean), y1: y - 13, y2: y + 13, stroke: C.ink, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+    el('text', { x: R + 8, y: y + 5, 'font-size': 12, fill: C.ink, 'font-family': 'IBM Plex Mono, monospace' }, svg).textContent = mean.toFixed(1);
+  });
+})();
+
+if ('IntersectionObserver' in window) {
+  var links = document.querySelectorAll('.nav a');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['hello', 'work', 'circle-chase', 'tractivvity', 'studio', 'quirkybird', 'more'].forEach(function (id) { io.observe($(id)); });
+}
+})();
+</script>
+
+</body>
+</html>
